@@ -1,0 +1,470 @@
+{
+"fabs": [
+1,
+424
+],
+"sqrt": [
+1,
+2893
+],
+"floor": [
+1,
+2966
+],
+"pow": [
+1,
+3121
+],
+"F_FTOL": [
+1,
+3723
+],
+"phantasia_init": [
+2,
+0
+],
+"phantasia_logon": [
+2,
+317
+],
+"phantasia_input": [
+2,
+367
+],
+"phantasia_hangup": [
+2,
+2406
+],
+"phantasia_midnight": [
+2,
+2646
+],
+"delete_character": [
+2,
+2654
+],
+"phantasia_shutdown": [
+2,
+2720
+],
+"show_menu": [
+2,
+2836
+],
+"show_race_menu": [
+2,
+2872
+],
+"roll_character": [
+2,
+2904
+],
+"check_menu_range": [
+2,
+3601
+],
+"answer_is_yes": [
+2,
+3641
+],
+"load_world_files": [
+2,
+3700
+],
+"enter_world": [
+2,
+3970
+],
+"enter_phantasia": [
+2,
+4163
+],
+"show_game_status": [
+2,
+4193
+],
+"show_entry_menu": [
+2,
+5295
+],
+"find_command": [
+3,
+0
+],
+"dispatch_command": [
+3,
+220
+],
+"leave_world": [
+3,
+539
+],
+"command_stats": [
+3,
+705
+],
+"command_north": [
+3,
+718
+],
+"command_south": [
+3,
+839
+],
+"command_east": [
+3,
+963
+],
+"command_west": [
+3,
+1084
+],
+"travel_to": [
+3,
+1208
+],
+"announce_departure": [
+3,
+1369
+],
+"arrive_at": [
+3,
+1414
+],
+"command_look": [
+3,
+1552
+],
+"show_nearby_players": [
+3,
+1744
+],
+"command_fight": [
+3,
+2576
+],
+"command_rest": [
+3,
+2913
+],
+"command_who": [
+3,
+2991
+],
+"command_help": [
+3,
+3007
+],
+"command_suicide": [
+3,
+3378
+],
+"command_hunt": [
+3,
+3419
+],
+"command_cast": [
+3,
+3574
+],
+"command_cloak": [
+3,
+3959
+],
+"command_say": [
+3,
+4235
+],
+"command_announce": [
+3,
+4371
+],
+"reset_world_notices": [
+3,
+4502
+],
+"command_move": [
+3,
+4698
+],
+"command_buy": [
+3,
+5069
+],
+"command_leave_shop": [
+3,
+7732
+],
+"command_motd": [
+3,
+7856
+],
+"command_sysop": [
+3,
+7989
+],
+"command_scores": [
+3,
+8243
+],
+"command_collect": [
+3,
+8285
+],
+"command_bestow": [
+3,
+8575
+],
+"command_heal": [
+3,
+8945
+],
+"find_active_player": [
+3,
+9104
+],
+"command_status": [
+3,
+9223
+],
+"command_seek": [
+3,
+9236
+],
+"command_transport": [
+3,
+9625
+],
+"command_curse": [
+3,
+9783
+],
+"command_bless": [
+3,
+9941
+],
+"init_character": [
+4,
+0
+],
+"game_random": [
+4,
+557
+],
+"show_status_panel": [
+4,
+587
+],
+"show_character_stats": [
+4,
+1089
+],
+"character_status": [
+4,
+2259
+],
+"move_current_player": [
+4,
+2427
+],
+"move_player": [
+4,
+3936
+],
+"world_distance": [
+4,
+5207
+],
+"update_character": [
+4,
+5280
+],
+"advance_level": [
+4,
+7162
+],
+"experience_level": [
+4,
+8039
+],
+"character_death": [
+4,
+8151
+],
+"broadcast_here": [
+4,
+9300
+],
+"broadcast_world": [
+4,
+9551
+],
+"character_title": [
+4,
+9685
+],
+"describe_location": [
+4,
+9860
+],
+"random_world_event": [
+4,
+10711
+],
+"award_treasure": [
+4,
+12081
+],
+"change_play_state": [
+4,
+12661
+],
+"recover_character": [
+4,
+12758
+],
+"list_players": [
+4,
+13149
+],
+"save_character": [
+4,
+13698
+],
+"update_high_score": [
+4,
+13769
+],
+"show_high_scores": [
+4,
+14190
+],
+"enter_trading_post": [
+4,
+14433
+],
+"claim_throne": [
+4,
+14456
+],
+"show_command_help": [
+4,
+14902
+],
+"print_game_message": [
+4,
+14953
+],
+"show_surroundings": [
+4,
+14981
+],
+"monster_encounter": [
+5,
+0
+],
+"choose_monster": [
+5,
+902
+],
+"monster_attack": [
+5,
+1304
+],
+"end_encounter": [
+5,
+4610
+],
+"damage_monster": [
+5,
+4698
+],
+"prepare_monster": [
+5,
+5325
+],
+"copy_monster_name": [
+5,
+6815
+],
+"find_treasure": [
+5,
+6934
+],
+"survive_curse": [
+5,
+11404
+],
+"scramble_stats": [
+5,
+11610
+],
+"player_attack": [
+6,
+0
+],
+"melee_attack": [
+6,
+89
+],
+"skirmish_attack": [
+6,
+414
+],
+"evade_monster": [
+6,
+739
+],
+"unused_combat_action": [
+6,
+1035
+],
+"nick_monster": [
+6,
+1043
+],
+"outwit_monster": [
+6,
+1544
+],
+"use_combat_ring": [
+6,
+1875
+],
+"cast_combat_spell": [
+6,
+2001
+],
+"wrap_game_text": [
+6,
+4427
+],
+"next_word_length": [
+6,
+4515
+],
+"center_game_text": [
+6,
+4648
+],
+"start_game_timers": [
+6,
+4839
+],
+"reset_idle_counters": [
+6,
+4879
+],
+"process_player_events": [
+6,
+4999
+],
+"module_registration": [
+6,
+6094
+],
+"format_registration": [
+6,
+6206
+]
+}

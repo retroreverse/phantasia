@@ -1,0 +1,2432 @@
+0000 55               push bp  
+0001 8bec             mov bp,sp  
+0003 1e               push ds  
+0004 b8ffff           mov ax,0FFFFh  ('int', 12, 0)
+0007 8ed8             mov ds,ax  
+0009 8b5e06           mov bx,[bp+6]  
+000c 4b               dec bx  
+000d 83fb06           cmp bx,6  
+0010 7736             ja short 0048h  
+0012 d1e3             shl bx,1  
+0014 2effa74b00       jmp word ptr cs:[bx+4Bh]  
+0019 90               nop  
+001a 0e               push cs  
+001b e83b00           call 0059h  
+001e eb28             jmp short 0048h  
+0020 90               nop  
+0021 0e               push cs  
+0022 e87901           call 019Eh  
+0025 eb21             jmp short 0048h  
+0027 90               nop  
+0028 0e               push cs  
+0029 e8b702           call 02E3h  
+002c eb1a             jmp short 0048h  
+002e 90               nop  
+002f 0e               push cs  
+0030 e8d803           call 040Bh  
+0033 eb13             jmp short 0048h  
+0035 90               nop  
+0036 0e               push cs  
+0037 e8d903           call 0413h  
+003a eb0c             jmp short 0048h  
+003c 90               nop  
+003d 0e               push cs  
+003e e8c705           call 0608h  
+0041 eb05             jmp short 0048h  
+0043 90               nop  
+0044 0e               push cs  
+0045 e80b07           call 0753h  
+0048 1f               pop ds  
+0049 5d               pop bp  
+004a cb               ret far  
+004b 1900             sbb [bx+si],ax  
+004d 2000             and [bx+si],al  
+004f 27               daa  
+0050 002e0035         add [3500h],ch  
+0054 003c             add [si],bh  
+0056 004300           add [bp+di],al  
+0059 c80a0000         enter 0Ah,0  
+005d 1e               push ds  
+005e b8ffff           mov ax,0FFFFh  ('int', 12, 0)
+0061 8ed8             mov ds,ax  
+0063 b8ffff           mov ax,0FFFFh  ('imp', 'MAJORBBS', 628)
+0066 8ec0             mov es,ax  
+0068 26a10000         mov ax,es:[0]  ('imp', 'MAJORBBS', 628)
+006c c1e007           shl ax,7  
+006f ba0000           mov dx,0  ('int', 9, 2556)
+0072 8ec2             mov es,dx  
+0074 268b16fe09       mov dx,es:[9FEh]  
+0079 268b1efc09       mov bx,es:[9FCh]  
+007e 03d8             add bx,ax  
+0080 b80000           mov ax,0  ('int', 9, 2552)
+0083 8ec0             mov es,ax  
+0085 268916fa09       mov es:[9FAh],dx  
+008a 26891ef809       mov es:[9F8h],bx  
+008f 9affff0000       call far 0FFFFh,0  ('int', 4, 557)
+0094 b80000           mov ax,0  ('int', 9, 2576)
+0097 8ec0             mov es,ax  
+0099 26c41e100a       les bx,es:[0A10h]  
+009e 9b               fwait  ('os', 4, 0)
+009f 26dd4757         fld st,qword ptr es:[bx+57h]  
+00a3 9b               fwait  ('os', 5, 0)
+00a4 dc0e0800         fmul st,qword ptr [8]  
+00a8 9b               fwait  ('os', 5, 0)
+00a9 dec9             fmulp  
+00ab b80000           mov ax,0  ('int', 9, 2576)
+00ae 8ec0             mov es,ax  
+00b0 26c41e100a       les bx,es:[0A10h]  
+00b5 9b               fwait  ('os', 4, 0)
+00b6 26dd4757         fld st,qword ptr es:[bx+57h]  
+00ba 9b               fwait  ('os', 5, 0)
+00bb d8361000         fdiv st,dword ptr [10h]  
+00bf 9b               fwait  ('os', 5, 0)
+00c0 d8061400         fadd st,dword ptr [14h]  
+00c4 9b               fwait  ('os', 5, 0)
+00c5 dec1             faddp  
+00c7 83ec08           sub sp,8  
+00ca 9b               fwait  ('os', 5, 0)
+00cb dd5eec           fstp qword ptr [bp-14h],st  
+00ce 90               nop  ('os', 6, 0)
+00cf 9b               fwait  
+00d0 9affff0000       call far 0FFFFh,0  ('int', 1, 2966)
+00d5 83c408           add sp,8  
+00d8 9b               fwait  ('os', 5, 0)
+00d9 db7ef6           fstp tbyte ptr [bp-0Ah],st  
+00dc b80000           mov ax,0  ('int', 9, 2576)
+00df 8ec0             mov es,ax  
+00e1 26c41e100a       les bx,es:[0A10h]  
+00e6 2683bfeb0000     cmp word ptr es:[bx+0EBh],0  
+00ec 7411             je short 00FFh  
+00ee b80000           mov ax,0  ('int', 9, 2576)
+00f1 8ec0             mov es,ax  
+00f3 26c41e100a       les bx,es:[0A10h]  
+00f8 9b               fwait  ('os', 4, 0)
+00f9 26dd4757         fld st,qword ptr es:[bx+57h]  
+00fd eb03             jmp short 0102h  
+00ff 9b               fwait  ('os', 5, 0)
+0100 d9ee             fldz  
+0102 9b               fwait  ('os', 5, 0)
+0103 db6ef6           fld st,tbyte ptr [bp-0Ah]  
+0106 9b               fwait  ('os', 5, 0)
+0107 dec1             faddp  
+0109 9b               fwait  ('os', 5, 0)
+010a dd1e0000         fstp qword ptr [0],st  
+010e b80000           mov ax,0  ('int', 9, 2552)
+0111 8ec0             mov es,ax  
+0113 90               nop  ('os', 6, 0)
+0114 9b               fwait  
+0115 26c41ef809       les bx,es:[9F8h]  
+011a 9b               fwait  ('os', 4, 0)
+011b 26dd4752         fld st,qword ptr es:[bx+52h]  
+011f 9b               fwait  ('os', 5, 0)
+0120 dc060000         fadd st,qword ptr [0]  
+0124 b80000           mov ax,0  ('int', 9, 2552)
+0127 8ec0             mov es,ax  
+0129 26c41ef809       les bx,es:[9F8h]  
+012e 9b               fwait  ('os', 4, 0)
+012f 26dd5f52         fstp qword ptr es:[bx+52h],st  
+0133 b80000           mov ax,0  ('int', 9, 2552)
+0136 8ec0             mov es,ax  
+0138 90               nop  ('os', 6, 0)
+0139 9b               fwait  
+013a 26c41ef809       les bx,es:[9F8h]  
+013f 9b               fwait  ('os', 4, 0)
+0140 26dd4752         fld st,qword ptr es:[bx+52h]  
+0144 b80000           mov ax,0  ('int', 9, 2552)
+0147 8ec0             mov es,ax  
+0149 26c41ef809       les bx,es:[9F8h]  
+014e 9b               fwait  ('os', 4, 0)
+014f 26dc774a         fdiv st,qword ptr es:[bx+4Ah]  
+0153 b80000           mov ax,0  ('int', 9, 2552)
+0156 8ec0             mov es,ax  
+0158 26c41ef809       les bx,es:[9F8h]  
+015d 9b               fwait  ('os', 4, 0)
+015e 26dc4f32         fmul st,qword ptr es:[bx+32h]  
+0162 9b               fwait  ('os', 5, 0)
+0163 d8361800         fdiv st,dword ptr [18h]  
+0167 b80000           mov ax,0  ('int', 9, 2552)
+016a 8ec0             mov es,ax  
+016c 26c41ef809       les bx,es:[9F8h]  
+0171 9b               fwait  ('os', 4, 0)
+0172 26dc6f32         fsubr st,qword ptr es:[bx+32h]  
+0176 b80000           mov ax,0  ('int', 9, 2552)
+0179 8ec0             mov es,ax  
+017b 26c41ef809       les bx,es:[9F8h]  
+0180 9b               fwait  ('os', 4, 0)
+0181 26dd5f02         fstp qword ptr es:[bx+2],st  
+0185 9b               fwait  ('os', 5, 0)
+0186 dd060000         fld st,qword ptr [0]  
+018a 83ec08           sub sp,8  
+018d 9b               fwait  ('os', 5, 0)
+018e dd5eec           fstp qword ptr [bp-14h],st  
+0191 90               nop  ('os', 6, 0)
+0192 9b               fwait  
+0193 9affff0000       call far 0FFFFh,0  ('int', 5, 4698)
+0198 83c408           add sp,8  
+019b 1f               pop ds  
+019c c9               leave  
+019d cb               ret far  
+019e c80a0000         enter 0Ah,0  
+01a2 1e               push ds  
+01a3 b8ffff           mov ax,0FFFFh  ('int', 12, 0)
+01a6 8ed8             mov ds,ax  
+01a8 b8ffff           mov ax,0FFFFh  ('imp', 'MAJORBBS', 628)
+01ab 8ec0             mov es,ax  
+01ad 26a10000         mov ax,es:[0]  ('imp', 'MAJORBBS', 628)
+01b1 c1e007           shl ax,7  
+01b4 ba0000           mov dx,0  ('int', 9, 2556)
+01b7 8ec2             mov es,dx  
+01b9 268b16fe09       mov dx,es:[9FEh]  
+01be 268b1efc09       mov bx,es:[9FCh]  
+01c3 03d8             add bx,ax  
+01c5 b80000           mov ax,0  ('int', 9, 2552)
+01c8 8ec0             mov es,ax  
+01ca 268916fa09       mov es:[9FAh],dx  
+01cf 26891ef809       mov es:[9F8h],bx  
+01d4 9affff0000       call far 0FFFFh,0  ('int', 4, 557)
+01d9 b80000           mov ax,0  ('int', 9, 2576)
+01dc 8ec0             mov es,ax  
+01de 26c41e100a       les bx,es:[0A10h]  
+01e3 9b               fwait  ('os', 4, 0)
+01e4 26dd4757         fld st,qword ptr es:[bx+57h]  
+01e8 9b               fwait  ('os', 5, 0)
+01e9 dc0e1c00         fmul st,qword ptr [1Ch]  
+01ed 9b               fwait  ('os', 5, 0)
+01ee dec9             fmulp  
+01f0 b80000           mov ax,0  ('int', 9, 2576)
+01f3 8ec0             mov es,ax  
+01f5 26c41e100a       les bx,es:[0A10h]  
+01fa 9b               fwait  ('os', 4, 0)
+01fb 26dd4757         fld st,qword ptr es:[bx+57h]  
+01ff 9b               fwait  ('os', 5, 0)
+0200 d8362400         fdiv st,dword ptr [24h]  
+0204 9b               fwait  ('os', 5, 0)
+0205 d8062400         fadd st,dword ptr [24h]  
+0209 9b               fwait  ('os', 5, 0)
+020a dec1             faddp  
+020c 83ec08           sub sp,8  
+020f 9b               fwait  ('os', 5, 0)
+0210 dd5eec           fstp qword ptr [bp-14h],st  
+0213 90               nop  ('os', 6, 0)
+0214 9b               fwait  
+0215 9affff0000       call far 0FFFFh,0  ('int', 1, 2966)
+021a 83c408           add sp,8  
+021d 9b               fwait  ('os', 5, 0)
+021e db7ef6           fstp tbyte ptr [bp-0Ah],st  
+0221 b80000           mov ax,0  ('int', 9, 2576)
+0224 8ec0             mov es,ax  
+0226 26c41e100a       les bx,es:[0A10h]  
+022b 2683bfeb0000     cmp word ptr es:[bx+0EBh],0  
+0231 7411             je short 0244h  
+0233 b80000           mov ax,0  ('int', 9, 2576)
+0236 8ec0             mov es,ax  
+0238 26c41e100a       les bx,es:[0A10h]  
+023d 9b               fwait  ('os', 4, 0)
+023e 26dd4757         fld st,qword ptr es:[bx+57h]  
+0242 eb03             jmp short 0247h  
+0244 9b               fwait  ('os', 5, 0)
+0245 d9ee             fldz  
+0247 9b               fwait  ('os', 5, 0)
+0248 db6ef6           fld st,tbyte ptr [bp-0Ah]  
+024b 9b               fwait  ('os', 5, 0)
+024c dec1             faddp  
+024e 9b               fwait  ('os', 5, 0)
+024f dd1e0000         fstp qword ptr [0],st  
+0253 b80000           mov ax,0  ('int', 9, 2552)
+0256 8ec0             mov es,ax  
+0258 90               nop  ('os', 6, 0)
+0259 9b               fwait  
+025a 26c41ef809       les bx,es:[9F8h]  
+025f 9b               fwait  ('os', 4, 0)
+0260 26dd475a         fld st,qword ptr es:[bx+5Ah]  
+0264 9b               fwait  ('os', 5, 0)
+0265 dc060000         fadd st,qword ptr [0]  
+0269 b80000           mov ax,0  ('int', 9, 2552)
+026c 8ec0             mov es,ax  
+026e 26c41ef809       les bx,es:[9F8h]  
+0273 9b               fwait  ('os', 4, 0)
+0274 26dd5f5a         fstp qword ptr es:[bx+5Ah],st  
+0278 b80000           mov ax,0  ('int', 9, 2552)
+027b 8ec0             mov es,ax  
+027d 90               nop  ('os', 6, 0)
+027e 9b               fwait  
+027f 26c41ef809       les bx,es:[9F8h]  
+0284 9b               fwait  ('os', 4, 0)
+0285 26dd475a         fld st,qword ptr es:[bx+5Ah]  
+0289 b80000           mov ax,0  ('int', 9, 2552)
+028c 8ec0             mov es,ax  
+028e 26c41ef809       les bx,es:[9F8h]  
+0293 9b               fwait  ('os', 4, 0)
+0294 26dc774a         fdiv st,qword ptr es:[bx+4Ah]  
+0298 b80000           mov ax,0  ('int', 9, 2552)
+029b 8ec0             mov es,ax  
+029d 26c41ef809       les bx,es:[9F8h]  
+02a2 9b               fwait  ('os', 4, 0)
+02a3 26dc4f3a         fmul st,qword ptr es:[bx+3Ah]  
+02a7 9b               fwait  ('os', 5, 0)
+02a8 d8361800         fdiv st,dword ptr [18h]  
+02ac b80000           mov ax,0  ('int', 9, 2552)
+02af 8ec0             mov es,ax  
+02b1 26c41ef809       les bx,es:[9F8h]  
+02b6 9b               fwait  ('os', 4, 0)
+02b7 26dc6f3a         fsubr st,qword ptr es:[bx+3Ah]  
+02bb b80000           mov ax,0  ('int', 9, 2552)
+02be 8ec0             mov es,ax  
+02c0 26c41ef809       les bx,es:[9F8h]  
+02c5 9b               fwait  ('os', 4, 0)
+02c6 26dd5f42         fstp qword ptr es:[bx+42h],st  
+02ca 9b               fwait  ('os', 5, 0)
+02cb dd060000         fld st,qword ptr [0]  
+02cf 83ec08           sub sp,8  
+02d2 9b               fwait  ('os', 5, 0)
+02d3 dd5eec           fstp qword ptr [bp-14h],st  
+02d6 90               nop  ('os', 6, 0)
+02d7 9b               fwait  
+02d8 9affff0000       call far 0FFFFh,0  ('int', 5, 4698)
+02dd 83c408           add sp,8  
+02e0 1f               pop ds  
+02e1 c9               leave  
+02e2 cb               ret far  
+02e3 c80c0000         enter 0Ch,0  
+02e7 1e               push ds  
+02e8 b8ffff           mov ax,0FFFFh  ('int', 12, 0)
+02eb 8ed8             mov ds,ax  
+02ed b8ffff           mov ax,0FFFFh  ('imp', 'MAJORBBS', 628)
+02f0 8ec0             mov es,ax  
+02f2 26a10000         mov ax,es:[0]  ('imp', 'MAJORBBS', 628)
+02f6 c1e007           shl ax,7  
+02f9 ba0000           mov dx,0  ('int', 9, 2556)
+02fc 8ec2             mov es,dx  
+02fe 268b16fe09       mov dx,es:[9FEh]  
+0303 268b1efc09       mov bx,es:[9FCh]  
+0308 03d8             add bx,ax  
+030a b80000           mov ax,0  ('int', 9, 2552)
+030d 8ec0             mov es,ax  
+030f 268916fa09       mov es:[9FAh],dx  
+0314 26891ef809       mov es:[9F8h],bx  
+0319 b80000           mov ax,0  ('int', 9, 2552)
+031c 8ec0             mov es,ax  
+031e 26c41ef809       les bx,es:[9F8h]  
+0323 26837f6404       cmp word ptr es:[bx+64h],4  
+0328 7470             je short 039Ah  
+032a b80000           mov ax,0  ('int', 9, 2552)
+032d 8ec0             mov es,ax  
+032f 26c41ef809       les bx,es:[9F8h]  
+0334 26837f6410       cmp word ptr es:[bx+64h],10h  
+0339 745f             je short 039Ah  
+033b 9affff0000       call far 0FFFFh,0  ('int', 4, 557)
+0340 b80000           mov ax,0  ('int', 9, 2576)
+0343 8ec0             mov es,ax  
+0345 26c41e100a       les bx,es:[0A10h]  
+034a 9b               fwait  ('os', 4, 0)
+034b 26dc8f8700       fmul st,qword ptr es:[bx+87h]  
+0350 b80000           mov ax,0  ('int', 9, 2576)
+0353 8ec0             mov es,ax  
+0355 26c41e100a       les bx,es:[0A10h]  
+035a 9b               fwait  ('os', 4, 0)
+035b 26dc8f9f00       fmul st,qword ptr es:[bx+9Fh]  
+0360 9b               fwait  ('os', 5, 0)
+0361 db7ef4           fstp tbyte ptr [bp-0Ch],st  
+0364 9affff0000       call far 0FFFFh,0  ('int', 4, 557)
+0369 b80000           mov ax,0  ('int', 9, 2552)
+036c 8ec0             mov es,ax  
+036e 26c41ef809       les bx,es:[9F8h]  
+0373 9b               fwait  ('os', 4, 0)
+0374 26dc4f12         fmul st,qword ptr es:[bx+12h]  
+0378 b80000           mov ax,0  ('int', 9, 2552)
+037b 8ec0             mov es,ax  
+037d 26c41ef809       les bx,es:[9F8h]  
+0382 9b               fwait  ('os', 4, 0)
+0383 26dc4f0a         fmul st,qword ptr es:[bx+0Ah]  
+0387 9b               fwait  ('os', 5, 0)
+0388 db6ef4           fld st,tbyte ptr [bp-0Ch]  
+038b 9b               fwait  ('os', 5, 0)
+038c ded9             fcompp  
+038e 9b               fwait  ('os', 5, 0)
+038f dd7efe           fnstsw [bp-2]  
+0392 90               nop  ('os', 6, 0)
+0393 9b               fwait  
+0394 8b46fe           mov ax,[bp-2]  
+0397 9e               sahf  
+0398 7646             jbe short 03E0h  
+039a b80000           mov ax,0  ('int', 9, 2552)
+039d 8ec0             mov es,ax  
+039f 26c41ef809       les bx,es:[9F8h]  
+03a4 26837f6403       cmp word ptr es:[bx+64h],3  
+03a9 7435             je short 03E0h  
+03ab 1e               push ds  
+03ac 682800           push 28h  
+03af 9affff0000       call far 0FFFFh,0  ('int', 4, 14953)
+03b4 83c404           add sp,4  
+03b7 9affff0000       call far 0FFFFh,0  ('int', 5, 4610)
+03bc 6a02             push 2  
+03be 9b               fwait  ('os', 5, 0)
+03bf d9ee             fldz  
+03c1 83ec08           sub sp,8  
+03c4 9b               fwait  ('os', 5, 0)
+03c5 dd5ee8           fstp qword ptr [bp-18h],st  
+03c8 9b               fwait  ('os', 5, 0)
+03c9 d9ee             fldz  
+03cb 90               nop  ('os', 6, 0)
+03cc 9b               fwait  
+03cd 83ec08           sub sp,8  
+03d0 9b               fwait  ('os', 5, 0)
+03d1 dd5ee0           fstp qword ptr [bp-20h],st  
+03d4 90               nop  ('os', 6, 0)
+03d5 9b               fwait  
+03d6 9affff0000       call far 0FFFFh,0  ('int', 4, 2427)
+03db 83c412           add sp,12h  
+03de eb28             jmp short 0408h  
+03e0 b80000           mov ax,0  ('int', 9, 2576)
+03e3 8ec0             mov es,ax  
+03e5 26a1100a         mov ax,es:[0A10h]  
+03e9 052a01           add ax,12Ah  
+03ec 26ff36120a       push word ptr es:[0A12h]  
+03f1 50               push ax  
+03f2 1e               push ds  
+03f3 683600           push 36h  
+03f6 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 559)
+03fb 83c408           add sp,8  
+03fe 52               push dx  
+03ff 50               push ax  
+0400 9affff0000       call far 0FFFFh,0  ('int', 4, 14953)
+0405 83c404           add sp,4  
+0408 1f               pop ds  
+0409 c9               leave  
+040a cb               ret far  
+040b 1e               push ds  
+040c b8ffff           mov ax,0FFFFh  ('int', 12, 0)
+040f 8ed8             mov ds,ax  
+0411 1f               pop ds  
+0412 cb               ret far  
+0413 c8020000         enter 2,0  
+0417 1e               push ds  
+0418 b8ffff           mov ax,0FFFFh  ('int', 12, 0)
+041b 8ed8             mov ds,ax  
+041d b8ffff           mov ax,0FFFFh  ('imp', 'MAJORBBS', 628)
+0420 8ec0             mov es,ax  
+0422 26a10000         mov ax,es:[0]  ('imp', 'MAJORBBS', 628)
+0426 c1e007           shl ax,7  
+0429 ba0000           mov dx,0  ('int', 9, 2556)
+042c 8ec2             mov es,dx  
+042e 268b16fe09       mov dx,es:[9FEh]  
+0433 268b1efc09       mov bx,es:[9FCh]  
+0438 03d8             add bx,ax  
+043a b80000           mov ax,0  ('int', 9, 2552)
+043d 8ec0             mov es,ax  
+043f 268916fa09       mov es:[9FAh],dx  
+0444 26891ef809       mov es:[9F8h],bx  
+0449 b80000           mov ax,0  ('int', 9, 2576)
+044c 8ec0             mov es,ax  
+044e 26c41e100a       les bx,es:[0A10h]  
+0453 9b               fwait  ('os', 4, 0)
+0454 26dd474f         fld st,qword ptr es:[bx+4Fh]  
+0458 9b               fwait  ('os', 5, 0)
+0459 d9e8             fld1  
+045b 9b               fwait  ('os', 5, 0)
+045c dec1             faddp  
+045e 9b               fwait  ('os', 5, 0)
+045f dd1e0000         fstp qword ptr [0],st  
+0463 b80000           mov ax,0  ('int', 9, 2552)
+0466 8ec0             mov es,ax  
+0468 90               nop  ('os', 6, 0)
+0469 9b               fwait  
+046a 26c41ef809       les bx,es:[9F8h]  
+046f 9b               fwait  ('os', 4, 0)
+0470 26dd4722         fld st,qword ptr es:[bx+22h]  
+0474 9b               fwait  ('os', 5, 0)
+0475 d8364d00         fdiv st,dword ptr [4Dh]  
+0479 83ec08           sub sp,8  
+047c 9b               fwait  ('os', 5, 0)
+047d dd5ef4           fstp qword ptr [bp-0Ch],st  
+0480 90               nop  ('os', 6, 0)
+0481 9b               fwait  
+0482 9affff0000       call far 0FFFFh,0  ('int', 1, 2966)
+0487 83c408           add sp,8  
+048a b80000           mov ax,0  ('int', 9, 2576)
+048d 8ec0             mov es,ax  
+048f 26c41e100a       les bx,es:[0A10h]  
+0494 9b               fwait  ('os', 4, 0)
+0495 26dc4737         fadd st,qword ptr es:[bx+37h]  
+0499 b80000           mov ax,0  ('int', 9, 2576)
+049c 8ec0             mov es,ax  
+049e 26c41e100a       les bx,es:[0A10h]  
+04a3 9b               fwait  ('os', 4, 0)
+04a4 26dd5f37         fstp qword ptr es:[bx+37h],st  
+04a8 b80000           mov ax,0  ('int', 9, 2552)
+04ab 8ec0             mov es,ax  
+04ad 90               nop  ('os', 6, 0)
+04ae 9b               fwait  
+04af 26c41ef809       les bx,es:[9F8h]  
+04b4 9b               fwait  ('os', 4, 0)
+04b5 26dd4722         fld st,qword ptr es:[bx+22h]  
+04b9 9b               fwait  ('os', 5, 0)
+04ba dc0e5100         fmul st,qword ptr [51h]  
+04be b80000           mov ax,0  ('int', 9, 2552)
+04c1 8ec0             mov es,ax  
+04c3 26c41ef809       les bx,es:[9F8h]  
+04c8 9b               fwait  ('os', 4, 0)
+04c9 26dd5f22         fstp qword ptr es:[bx+22h],st  
+04cd b80000           mov ax,0  ('int', 9, 2552)
+04d0 8ec0             mov es,ax  
+04d2 90               nop  ('os', 6, 0)
+04d3 9b               fwait  
+04d4 26c41ef809       les bx,es:[9F8h]  
+04d9 9b               fwait  ('os', 4, 0)
+04da 26dd4742         fld st,qword ptr es:[bx+42h]  
+04de 9b               fwait  ('os', 5, 0)
+04df d8061000         fadd st,dword ptr [10h]  
+04e3 b80000           mov ax,0  ('int', 9, 2552)
+04e6 8ec0             mov es,ax  
+04e8 26c41ef809       les bx,es:[9F8h]  
+04ed 9b               fwait  ('os', 4, 0)
+04ee 26dd5f42         fstp qword ptr es:[bx+42h],st  
+04f2 b80000           mov ax,0  ('int', 9, 2552)
+04f5 8ec0             mov es,ax  
+04f7 90               nop  ('os', 6, 0)
+04f8 9b               fwait  
+04f9 26c41ef809       les bx,es:[9F8h]  
+04fe 9b               fwait  ('os', 4, 0)
+04ff 26dd4712         fld st,qword ptr es:[bx+12h]  
+0503 9b               fwait  ('os', 5, 0)
+0504 d9ee             fldz  
+0506 9b               fwait  ('os', 5, 0)
+0507 ded9             fcompp  
+0509 9b               fwait  ('os', 5, 0)
+050a dd7efe           fnstsw [bp-2]  
+050d 90               nop  ('os', 6, 0)
+050e 9b               fwait  
+050f 8b46fe           mov ax,[bp-2]  
+0512 9e               sahf  
+0513 7605             jbe short 051Ah  
+0515 9b               fwait  ('os', 5, 0)
+0516 d9ee             fldz  
+0518 eb14             jmp short 052Eh  
+051a b80000           mov ax,0  ('int', 9, 2552)
+051d 8ec0             mov es,ax  
+051f 26c41ef809       les bx,es:[9F8h]  
+0524 9b               fwait  ('os', 4, 0)
+0525 26dd4712         fld st,qword ptr es:[bx+12h]  
+0529 9b               fwait  ('os', 5, 0)
+052a d8061000         fadd st,dword ptr [10h]  
+052e b80000           mov ax,0  ('int', 9, 2552)
+0531 8ec0             mov es,ax  
+0533 26c41ef809       les bx,es:[9F8h]  
+0538 9b               fwait  ('os', 4, 0)
+0539 26dd5f12         fstp qword ptr es:[bx+12h],st  
+053d b80000           mov ax,0  ('int', 9, 2552)
+0540 8ec0             mov es,ax  
+0542 90               nop  ('os', 6, 0)
+0543 9b               fwait  
+0544 26c41ef809       les bx,es:[9F8h]  
+0549 26837f6404       cmp word ptr es:[bx+64h],4  
+054e 7403             je short 0553h  
+0550 e99c00           jmp 05EFh  
+0553 9b               fwait  ('os', 5, 0)
+0554 dd060000         fld st,qword ptr [0]  
+0558 83ec08           sub sp,8  
+055b 9b               fwait  ('os', 5, 0)
+055c dd5ef4           fstp qword ptr [bp-0Ch],st  
+055f b80000           mov ax,0  ('int', 9, 2576)
+0562 8ec0             mov es,ax  
+0564 90               nop  ('os', 6, 0)
+0565 9b               fwait  
+0566 26a1100a         mov ax,es:[0A10h]  
+056a 052a01           add ax,12Ah  
+056d 26ff36120a       push word ptr es:[0A12h]  
+0572 50               push ax  
+0573 1e               push ds  
+0574 685900           push 59h  
+0577 680000           push 0  ('int', 9, 1490)
+057a 68d205           push 5D2h  
+057d 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 560)
+0582 83c414           add sp,14h  
+0585 680000           push 0  ('int', 9, 1490)
+0588 68d205           push 5D2h  
+058b 1e               push ds  
+058c 688200           push 82h  
+058f 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 559)
+0594 83c408           add sp,8  
+0597 52               push dx  
+0598 50               push ax  
+0599 9affff0000       call far 0FFFFh,0  ('int', 4, 14953)
+059e 83c404           add sp,4  
+05a1 b80000           mov ax,0  ('int', 9, 2576)
+05a4 8ec0             mov es,ax  
+05a6 26c41e100a       les bx,es:[0A10h]  
+05ab 9b               fwait  ('os', 4, 0)
+05ac 26dd4777         fld st,qword ptr es:[bx+77h]  
+05b0 9b               fwait  ('os', 5, 0)
+05b1 d8361000         fdiv st,dword ptr [10h]  
+05b5 b80000           mov ax,0  ('int', 9, 2576)
+05b8 8ec0             mov es,ax  
+05ba 26c41e100a       les bx,es:[0A10h]  
+05bf 9b               fwait  ('os', 4, 0)
+05c0 26dd5f77         fstp qword ptr es:[bx+77h],st  
+05c4 6a03             push 3  
+05c6 9b               fwait  ('os', 5, 0)
+05c7 d9ee             fldz  
+05c9 90               nop  ('os', 6, 0)
+05ca 9b               fwait  
+05cb 83ec08           sub sp,8  
+05ce 9b               fwait  ('os', 5, 0)
+05cf dd5ef2           fstp qword ptr [bp-0Eh],st  
+05d2 9b               fwait  ('os', 5, 0)
+05d3 d9ee             fldz  
+05d5 90               nop  ('os', 6, 0)
+05d6 9b               fwait  
+05d7 83ec08           sub sp,8  
+05da 9b               fwait  ('os', 5, 0)
+05db dd5eea           fstp qword ptr [bp-16h],st  
+05de 90               nop  ('os', 6, 0)
+05df 9b               fwait  
+05e0 9affff0000       call far 0FFFFh,0  ('int', 4, 2427)
+05e5 83c412           add sp,12h  
+05e8 9affff0000       call far 0FFFFh,0  ('int', 5, 4610)
+05ed eb16             jmp short 0605h  
+05ef 9b               fwait  ('os', 5, 0)
+05f0 dd060000         fld st,qword ptr [0]  
+05f4 83ec08           sub sp,8  
+05f7 9b               fwait  ('os', 5, 0)
+05f8 dd5ef4           fstp qword ptr [bp-0Ch],st  
+05fb 90               nop  ('os', 6, 0)
+05fc 9b               fwait  
+05fd 9affff0000       call far 0FFFFh,0  ('int', 5, 4698)
+0602 83c408           add sp,8  
+0605 1f               pop ds  
+0606 c9               leave  
+0607 cb               ret far  
+0608 c80c0000         enter 0Ch,0  
+060c 1e               push ds  
+060d b8ffff           mov ax,0FFFFh  ('int', 12, 0)
+0610 8ed8             mov ds,ax  
+0612 b8ffff           mov ax,0FFFFh  ('imp', 'MAJORBBS', 628)
+0615 8ec0             mov es,ax  
+0617 26a10000         mov ax,es:[0]  ('imp', 'MAJORBBS', 628)
+061b c1e007           shl ax,7  
+061e ba0000           mov dx,0  ('int', 9, 2556)
+0621 8ec2             mov es,dx  
+0623 268b16fe09       mov dx,es:[9FEh]  
+0628 268b1efc09       mov bx,es:[9FCh]  
+062d 03d8             add bx,ax  
+062f b80000           mov ax,0  ('int', 9, 2552)
+0632 8ec0             mov es,ax  
+0634 268916fa09       mov es:[9FAh],dx  
+0639 26891ef809       mov es:[9F8h],bx  
+063e b80000           mov ax,0  ('int', 9, 2576)
+0641 8ec0             mov es,ax  
+0643 26c41e100a       les bx,es:[0A10h]  
+0648 2683bf280100     cmp word ptr es:[bx+128h],0  
+064e 740f             je short 065Fh  
+0650 1e               push ds  
+0651 688500           push 85h  
+0654 9affff0000       call far 0FFFFh,0  ('int', 4, 14953)
+0659 83c404           add sp,4  
+065c e9f100           jmp 0750h  
+065f b80000           mov ax,0  ('int', 9, 2576)
+0662 8ec0             mov es,ax  
+0664 26c41e100a       les bx,es:[0A10h]  
+0669 26c78728010100   mov word ptr es:[bx+128h],1  
+0670 b80000           mov ax,0  ('int', 9, 2552)
+0673 8ec0             mov es,ax  
+0675 26c41ef809       les bx,es:[9F8h]  
+067a 26837f6417       cmp word ptr es:[bx+64h],17h  
+067f 7551             jne short 06D2h  
+0681 9affff0000       call far 0FFFFh,0  ('int', 4, 557)
+0686 b80000           mov ax,0  ('int', 9, 2576)
+0689 8ec0             mov es,ax  
+068b 26c41e100a       les bx,es:[0A10h]  
+0690 9b               fwait  ('os', 4, 0)
+0691 26dd87bf00       fld st,qword ptr es:[bx+0BFh]  
+0696 9b               fwait  ('os', 5, 0)
+0697 d8369d00         fdiv st,dword ptr [9Dh]  
+069b 9b               fwait  ('os', 5, 0)
+069c ded9             fcompp  
+069e 9b               fwait  ('os', 5, 0)
+069f dd7efe           fnstsw [bp-2]  
+06a2 90               nop  ('os', 6, 0)
+06a3 9b               fwait  
+06a4 8b46fe           mov ax,[bp-2]  
+06a7 9e               sahf  
+06a8 7622             jbe short 06CCh  
+06aa b80000           mov ax,0  ('int', 9, 2576)
+06ad 8ec0             mov es,ax  
+06af 26a1100a         mov ax,es:[0A10h]  
+06b3 052a01           add ax,12Ah  
+06b6 26ff36120a       push word ptr es:[0A12h]  
+06bb 50               push ax  
+06bc 1e               push ds  
+06bd 68a100           push 0A1h  
+06c0 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 559)
+06c5 83c408           add sp,8  
+06c8 52               push dx  
+06c9 50               push ax  
+06ca eb77             jmp short 0743h  
+06cc 1e               push ds  
+06cd 68ae00           push 0AEh  
+06d0 eb82             jmp short 0654h  
+06d2 9affff0000       call far 0FFFFh,0  ('int', 4, 557)
+06d7 9b               fwait  ('os', 5, 0)
+06d8 dc06c900         fadd st,qword ptr [0C9h]  
+06dc b80000           mov ax,0  ('int', 9, 2576)
+06df 8ec0             mov es,ax  
+06e1 26c41e100a       les bx,es:[0A10h]  
+06e6 9b               fwait  ('os', 4, 0)
+06e7 26dc8f9f00       fmul st,qword ptr es:[bx+9Fh]  
+06ec 9b               fwait  ('os', 5, 0)
+06ed db7ef4           fstp tbyte ptr [bp-0Ch],st  
+06f0 9affff0000       call far 0FFFFh,0  ('int', 4, 557)
+06f5 9b               fwait  ('os', 5, 0)
+06f6 dc06c900         fadd st,qword ptr [0C9h]  
+06fa b80000           mov ax,0  ('int', 9, 2552)
+06fd 8ec0             mov es,ax  
+06ff 26c41ef809       les bx,es:[9F8h]  
+0704 9b               fwait  ('os', 4, 0)
+0705 26dc4f0a         fmul st,qword ptr es:[bx+0Ah]  
+0709 9b               fwait  ('os', 5, 0)
+070a db6ef4           fld st,tbyte ptr [bp-0Ch]  
+070d 9b               fwait  ('os', 5, 0)
+070e ded9             fcompp  
+0710 9b               fwait  ('os', 5, 0)
+0711 dd7efe           fnstsw [bp-2]  
+0714 90               nop  ('os', 6, 0)
+0715 9b               fwait  
+0716 8b46fe           mov ax,[bp-2]  
+0719 9e               sahf  
+071a 7323             jae short 073Fh  
+071c b80000           mov ax,0  ('int', 9, 2576)
+071f 8ec0             mov es,ax  
+0721 26a1100a         mov ax,es:[0A10h]  
+0725 051e00           add ax,1Eh  
+0728 26ff36120a       push word ptr es:[0A12h]  
+072d 50               push ax  
+072e 1e               push ds  
+072f 68d100           push 0D1h  
+0732 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 559)
+0737 83c408           add sp,8  
+073a 52               push dx  
+073b 50               push ax  
+073c e915ff           jmp 0654h  
+073f 1e               push ds  
+0740 68e200           push 0E2h  
+0743 9affff0000       call far 0FFFFh,0  ('int', 4, 14953)
+0748 83c404           add sp,4  
+074b 9affff0000       call far 0FFFFh,0  ('int', 5, 4610)
+0750 1f               pop ds  
+0751 c9               leave  
+0752 cb               ret far  
+0753 1e               push ds  
+0754 b8ffff           mov ax,0FFFFh  ('int', 12, 0)
+0757 8ed8             mov ds,ax  
+0759 b80000           mov ax,0  ('int', 9, 2576)
+075c 8ec0             mov es,ax  
+075e 26c41e100a       les bx,es:[0A10h]  
+0763 2683bfe70000     cmp word ptr es:[bx+0E7h],0  
+0769 7458             je short 07C3h  
+076b b80000           mov ax,0  ('int', 9, 2576)
+076e 8ec0             mov es,ax  
+0770 26c41e100a       les bx,es:[0A10h]  
+0775 2683bfeb0000     cmp word ptr es:[bx+0EBh],0  
+077b 7406             je short 0783h  
+077d 1e               push ds  
+077e 68ef00           push 0EFh  
+0781 eb44             jmp short 07C7h  
+0783 1e               push ds  
+0784 680b01           push 10Bh  
+0787 9affff0000       call far 0FFFFh,0  ('int', 4, 14953)
+078c 83c404           add sp,4  
+078f b80000           mov ax,0  ('int', 9, 2576)
+0792 8ec0             mov es,ax  
+0794 26c41e100a       les bx,es:[0A10h]  
+0799 26c787eb000100   mov word ptr es:[bx+0EBh],1  
+07a0 b80000           mov ax,0  ('int', 9, 2576)
+07a3 8ec0             mov es,ax  
+07a5 26c41e100a       les bx,es:[0A10h]  
+07aa 2683bfe70002     cmp word ptr es:[bx+0E7h],2  
+07b0 741d             je short 07CFh  
+07b2 b80000           mov ax,0  ('int', 9, 2576)
+07b5 8ec0             mov es,ax  
+07b7 26c41e100a       les bx,es:[0A10h]  
+07bc 26ff8fe900       dec word ptr es:[bx+0E9h]  
+07c1 eb0c             jmp short 07CFh  
+07c3 1e               push ds  
+07c4 681b01           push 11Bh  
+07c7 9affff0000       call far 0FFFFh,0  ('int', 4, 14953)
+07cc 83c404           add sp,4  
+07cf 1f               pop ds  
+07d0 cb               ret far  
+07d1 c8380000         enter 38h,0  
+07d5 1e               push ds  
+07d6 b8ffff           mov ax,0FFFFh  ('int', 12, 0)
+07d9 8ed8             mov ds,ax  
+07db 8b4e06           mov cx,[bp+6]  
+07de 33d2             xor dx,dx  
+07e0 8bd9             mov bx,cx  
+07e2 4b               dec bx  
+07e3 83fb07           cmp bx,7  
+07e6 7603             jbe short 07EBh  
+07e8 e93001           jmp 091Bh  
+07eb d1e3             shl bx,1  
+07ed 2effa73b11       jmp word ptr cs:[bx+113Bh]  
+07f2 b80000           mov ax,0  ('int', 9, 2576)
+07f5 8ec0             mov es,ax  
+07f7 26c41e100a       les bx,es:[0A10h]  
+07fc 9b               fwait  ('os', 4, 0)
+07fd 26dd878f00       fld st,qword ptr es:[bx+8Fh]  
+0802 9b               fwait  ('os', 5, 0)
+0803 d9ee             fldz  
+0805 9b               fwait  ('os', 5, 0)
+0806 ded9             fcompp  
+0808 9b               fwait  ('os', 5, 0)
+0809 dd7eec           fnstsw [bp-14h]  
+080c 90               nop  ('os', 6, 0)
+080d 9b               fwait  
+080e 8b46ec           mov ax,[bp-14h]  
+0811 9e               sahf  
+0812 7703             ja short 0817h  
+0814 e90701           jmp 091Eh  
+0817 e90101           jmp 091Bh  
+081a b80000           mov ax,0  ('int', 9, 2576)
+081d 8ec0             mov es,ax  
+081f 26c41e100a       les bx,es:[0A10h]  
+0824 9b               fwait  ('os', 4, 0)
+0825 26dd878f00       fld st,qword ptr es:[bx+8Fh]  
+082a 9b               fwait  ('os', 5, 0)
+082b d81e1400         fcomp st,dword ptr [14h]  
+082f 9b               fwait  ('os', 5, 0)
+0830 dd7eec           fnstsw [bp-14h]  
+0833 90               nop  ('os', 6, 0)
+0834 9b               fwait  
+0835 8b46ec           mov ax,[bp-14h]  
+0838 9e               sahf  
+0839 7203             jb short 083Eh  
+083b e9e000           jmp 091Eh  
+083e e9da00           jmp 091Bh  
+0841 b80000           mov ax,0  ('int', 9, 2576)
+0844 8ec0             mov es,ax  
+0846 26c41e100a       les bx,es:[0A10h]  
+084b 9b               fwait  ('os', 4, 0)
+084c 26dd878f00       fld st,qword ptr es:[bx+8Fh]  
+0851 9b               fwait  ('os', 5, 0)
+0852 d81e3901         fcomp st,dword ptr [139h]  
+0856 9b               fwait  ('os', 5, 0)
+0857 dd7eec           fnstsw [bp-14h]  
+085a 90               nop  ('os', 6, 0)
+085b 9b               fwait  
+085c 8b46ec           mov ax,[bp-14h]  
+085f 9e               sahf  
+0860 7203             jb short 0865h  
+0862 e9b900           jmp 091Eh  
+0865 e9b300           jmp 091Bh  
+0868 b80000           mov ax,0  ('int', 9, 2576)
+086b 8ec0             mov es,ax  
+086d 26c41e100a       les bx,es:[0A10h]  
+0872 9b               fwait  ('os', 4, 0)
+0873 26dd878f00       fld st,qword ptr es:[bx+8Fh]  
+0878 9b               fwait  ('os', 5, 0)
+0879 d81e3d01         fcomp st,dword ptr [13Dh]  
+087d 9b               fwait  ('os', 5, 0)
+087e dd7eec           fnstsw [bp-14h]  
+0881 90               nop  ('os', 6, 0)
+0882 9b               fwait  
+0883 8b46ec           mov ax,[bp-14h]  
+0886 9e               sahf  
+0887 7203             jb short 088Ch  
+0889 e99200           jmp 091Eh  
+088c e98c00           jmp 091Bh  
+088f b80000           mov ax,0  ('int', 9, 2576)
+0892 8ec0             mov es,ax  
+0894 26c41e100a       les bx,es:[0A10h]  
+0899 9b               fwait  ('os', 4, 0)
+089a 26dd878f00       fld st,qword ptr es:[bx+8Fh]  
+089f 9b               fwait  ('os', 5, 0)
+08a0 d81e4101         fcomp st,dword ptr [141h]  
+08a4 9b               fwait  ('os', 5, 0)
+08a5 dd7eec           fnstsw [bp-14h]  
+08a8 90               nop  ('os', 6, 0)
+08a9 9b               fwait  
+08aa 8b46ec           mov ax,[bp-14h]  
+08ad 9e               sahf  
+08ae 736e             jae short 091Eh  
+08b0 eb69             jmp short 091Bh  
+08b2 b80000           mov ax,0  ('int', 9, 2576)
+08b5 8ec0             mov es,ax  
+08b7 26c41e100a       les bx,es:[0A10h]  
+08bc 9b               fwait  ('os', 4, 0)
+08bd 26dd878f00       fld st,qword ptr es:[bx+8Fh]  
+08c2 9b               fwait  ('os', 5, 0)
+08c3 d81e4501         fcomp st,dword ptr [145h]  
+08c7 9b               fwait  ('os', 5, 0)
+08c8 dd7eec           fnstsw [bp-14h]  
+08cb 90               nop  ('os', 6, 0)
+08cc 9b               fwait  
+08cd 8b46ec           mov ax,[bp-14h]  
+08d0 9e               sahf  
+08d1 734b             jae short 091Eh  
+08d3 eb46             jmp short 091Bh  
+08d5 b80000           mov ax,0  ('int', 9, 2576)
+08d8 8ec0             mov es,ax  
+08da 26c41e100a       les bx,es:[0A10h]  
+08df 9b               fwait  ('os', 4, 0)
+08e0 26dd878f00       fld st,qword ptr es:[bx+8Fh]  
+08e5 9b               fwait  ('os', 5, 0)
+08e6 d81e4901         fcomp st,dword ptr [149h]  
+08ea 9b               fwait  ('os', 5, 0)
+08eb dd7eec           fnstsw [bp-14h]  
+08ee 90               nop  ('os', 6, 0)
+08ef 9b               fwait  
+08f0 8b46ec           mov ax,[bp-14h]  
+08f3 9e               sahf  
+08f4 7328             jae short 091Eh  
+08f6 eb23             jmp short 091Bh  
+08f8 b80000           mov ax,0  ('int', 9, 2576)
+08fb 8ec0             mov es,ax  
+08fd 26c41e100a       les bx,es:[0A10h]  
+0902 9b               fwait  ('os', 4, 0)
+0903 26dd878f00       fld st,qword ptr es:[bx+8Fh]  
+0908 9b               fwait  ('os', 5, 0)
+0909 d81e4d01         fcomp st,dword ptr [14Dh]  
+090d 9b               fwait  ('os', 5, 0)
+090e dd7eec           fnstsw [bp-14h]  
+0911 90               nop  ('os', 6, 0)
+0912 9b               fwait  
+0913 8b46ec           mov ax,[bp-14h]  
+0916 9e               sahf  
+0917 7305             jae short 091Eh  
+0919 eb00             jmp short 091Bh  
+091b ba0100           mov dx,1  
+091e 83fa01           cmp dx,1  
+0921 750f             jne short 0932h  
+0923 1e               push ds  
+0924 685101           push 151h  
+0927 9affff0000       call far 0FFFFh,0  ('int', 4, 14953)
+092c 83c404           add sp,4  
+092f e9f607           jmp 1128h  
+0932 b8ffff           mov ax,0FFFFh  ('imp', 'MAJORBBS', 628)
+0935 8ec0             mov es,ax  
+0937 26a10000         mov ax,es:[0]  ('imp', 'MAJORBBS', 628)
+093b c1e007           shl ax,7  
+093e ba0000           mov dx,0  ('int', 9, 2556)
+0941 8ec2             mov es,dx  
+0943 268b16fe09       mov dx,es:[9FEh]  
+0948 268b1efc09       mov bx,es:[9FCh]  
+094d 03d8             add bx,ax  
+094f b80000           mov ax,0  ('int', 9, 2552)
+0952 8ec0             mov es,ax  
+0954 268916fa09       mov es:[9FAh],dx  
+0959 26891ef809       mov es:[9F8h],bx  
+095e b80000           mov ax,0  ('int', 9, 2552)
+0961 8ec0             mov es,ax  
+0963 26c41ef809       les bx,es:[9F8h]  
+0968 26837f6417       cmp word ptr es:[bx+64h],17h  
+096d 750b             jne short 097Ah  
+096f 83f903           cmp cx,3  
+0972 7406             je short 097Ah  
+0974 1e               push ds  
+0975 687d01           push 17Dh  
+0978 ebad             jmp short 0927h  
+097a 8bd9             mov bx,cx  
+097c 4b               dec bx  
+097d 83fb07           cmp bx,7  
+0980 7603             jbe short 0985h  
+0982 e9a307           jmp 1128h  
+0985 d1e3             shl bx,1  
+0987 2effa72b11       jmp word ptr cs:[bx+112Bh]  
+098c 9affff0000       call far 0FFFFh,0  ('int', 4, 557)
+0991 9b               fwait  ('os', 5, 0)
+0992 d81ea101         fcomp st,dword ptr [1A1h]  
+0996 9b               fwait  ('os', 5, 0)
+0997 dd7eec           fnstsw [bp-14h]  
+099a 90               nop  ('os', 6, 0)
+099b 9b               fwait  
+099c 8b46ec           mov ax,[bp-14h]  
+099f 9e               sahf  
+09a0 7344             jae short 09E6h  
+09a2 b80000           mov ax,0  ('int', 9, 2552)
+09a5 8ec0             mov es,ax  
+09a7 26c41ef809       les bx,es:[9F8h]  
+09ac 9b               fwait  ('os', 4, 0)
+09ad 26dd471a         fld st,qword ptr es:[bx+1Ah]  
+09b1 9b               fwait  ('os', 5, 0)
+09b2 dc0ea501         fmul st,qword ptr [1A5h]  
+09b6 9b               fwait  ('os', 5, 0)
+09b7 d9e8             fld1  
+09b9 9b               fwait  ('os', 5, 0)
+09ba dec1             faddp  
+09bc 9b               fwait  ('os', 5, 0)
+09bd dd5ef8           fstp qword ptr [bp-8],st  
+09c0 b80000           mov ax,0  ('int', 9, 2552)
+09c3 8ec0             mov es,ax  
+09c5 90               nop  ('os', 6, 0)
+09c6 9b               fwait  
+09c7 26c41ef809       les bx,es:[9F8h]  
+09cc 26837f6404       cmp word ptr es:[bx+64h],4  
+09d1 7403             je short 09D6h  
+09d3 e9e000           jmp 0AB6h  
+09d6 9b               fwait  ('os', 5, 0)
+09d7 dd06ad01         fld st,qword ptr [1ADh]  
+09db 9b               fwait  ('os', 5, 0)
+09dc dc4ef8           fmul st,qword ptr [bp-8]  
+09df 9b               fwait  ('os', 5, 0)
+09e0 dd5ef8           fstp qword ptr [bp-8],st  
+09e3 e9d000           jmp 0AB6h  
+09e6 b80000           mov ax,0  ('int', 9, 2552)
+09e9 8ec0             mov es,ax  
+09eb 26c41ef809       les bx,es:[9F8h]  
+09f0 9b               fwait  ('os', 4, 0)
+09f1 26dd4702         fld st,qword ptr es:[bx+2]  
+09f5 9b               fwait  ('os', 5, 0)
+09f6 d80e1000         fmul st,dword ptr [10h]  
+09fa b80000           mov ax,0  ('int', 9, 2552)
+09fd 8ec0             mov es,ax  
+09ff 26c41ef809       les bx,es:[9F8h]  
+0a04 9b               fwait  ('os', 4, 0)
+0a05 26dd5702         fst qword ptr es:[bx+2],st  
+0a09 b80000           mov ax,0  ('int', 9, 2552)
+0a0c 8ec0             mov es,ax  
+0a0e 90               nop  ('os', 6, 0)
+0a0f 9b               fwait  
+0a10 26c41ef809       les bx,es:[9F8h]  
+0a15 9b               fwait  ('os', 4, 0)
+0a16 26dd5f32         fstp qword ptr es:[bx+32h],st  
+0a1a b80000           mov ax,0  ('int', 9, 2552)
+0a1d 8ec0             mov es,ax  
+0a1f 90               nop  ('os', 6, 0)
+0a20 9b               fwait  
+0a21 26c41ef809       les bx,es:[9F8h]  
+0a26 9b               fwait  ('os', 4, 0)
+0a27 26dd4742         fld st,qword ptr es:[bx+42h]  
+0a2b 9b               fwait  ('os', 5, 0)
+0a2c d80e1000         fmul st,dword ptr [10h]  
+0a30 b80000           mov ax,0  ('int', 9, 2552)
+0a33 8ec0             mov es,ax  
+0a35 26c41ef809       les bx,es:[9F8h]  
+0a3a 9b               fwait  ('os', 4, 0)
+0a3b 26dd5f42         fstp qword ptr es:[bx+42h],st  
+0a3f b80000           mov ax,0  ('int', 9, 2552)
+0a42 8ec0             mov es,ax  
+0a44 90               nop  ('os', 6, 0)
+0a45 9b               fwait  
+0a46 26c41ef809       les bx,es:[9F8h]  
+0a4b 9b               fwait  ('os', 4, 0)
+0a4c 26dd473a         fld st,qword ptr es:[bx+3Ah]  
+0a50 9b               fwait  ('os', 5, 0)
+0a51 d80e1000         fmul st,dword ptr [10h]  
+0a55 b80000           mov ax,0  ('int', 9, 2552)
+0a58 8ec0             mov es,ax  
+0a5a 26c41ef809       les bx,es:[9F8h]  
+0a5f 9b               fwait  ('os', 4, 0)
+0a60 26dd5f3a         fstp qword ptr es:[bx+3Ah],st  
+0a64 b80000           mov ax,0  ('int', 9, 2552)
+0a67 8ec0             mov es,ax  
+0a69 90               nop  ('os', 6, 0)
+0a6a 9b               fwait  
+0a6b 26c41ef809       les bx,es:[9F8h]  
+0a70 9b               fwait  ('os', 4, 0)
+0a71 26dd4712         fld st,qword ptr es:[bx+12h]  
+0a75 9b               fwait  ('os', 5, 0)
+0a76 d80e1000         fmul st,dword ptr [10h]  
+0a7a 9b               fwait  ('os', 5, 0)
+0a7b d9e8             fld1  
+0a7d 9b               fwait  ('os', 5, 0)
+0a7e ded9             fcompp  
+0a80 9b               fwait  ('os', 5, 0)
+0a81 dd7eec           fnstsw [bp-14h]  
+0a84 90               nop  ('os', 6, 0)
+0a85 9b               fwait  
+0a86 8b46ec           mov ax,[bp-14h]  
+0a89 9e               sahf  
+0a8a 7605             jbe short 0A91h  
+0a8c 9b               fwait  ('os', 5, 0)
+0a8d d9e8             fld1  
+0a8f eb14             jmp short 0AA5h  
+0a91 b80000           mov ax,0  ('int', 9, 2552)
+0a94 8ec0             mov es,ax  
+0a96 26c41ef809       les bx,es:[9F8h]  
+0a9b 9b               fwait  ('os', 4, 0)
+0a9c 26dd4712         fld st,qword ptr es:[bx+12h]  
+0aa0 9b               fwait  ('os', 5, 0)
+0aa1 d80e1000         fmul st,dword ptr [10h]  
+0aa5 b80000           mov ax,0  ('int', 9, 2552)
+0aa8 8ec0             mov es,ax  
+0aaa 26c41ef809       les bx,es:[9F8h]  
+0aaf 9b               fwait  ('os', 4, 0)
+0ab0 26dd5f12         fstp qword ptr es:[bx+12h],st  
+0ab4 90               nop  ('os', 6, 0)
+0ab5 9b               fwait  
+0ab6 b80000           mov ax,0  ('int', 9, 2576)
+0ab9 8ec0             mov es,ax  
+0abb 26c41e100a       les bx,es:[0A10h]  
+0ac0 9b               fwait  ('os', 4, 0)
+0ac1 26dd879700       fld st,qword ptr es:[bx+97h]  
+0ac6 9b               fwait  ('os', 5, 0)
+0ac7 d9e8             fld1  
+0ac9 9b               fwait  ('os', 5, 0)
+0aca ded9             fcompp  
+0acc 9b               fwait  ('os', 5, 0)
+0acd dd7eec           fnstsw [bp-14h]  
+0ad0 90               nop  ('os', 6, 0)
+0ad1 9b               fwait  
+0ad2 8b46ec           mov ax,[bp-14h]  
+0ad5 9e               sahf  
+0ad6 7603             jbe short 0ADBh  
+0ad8 e91e01           jmp 0BF9h  
+0adb b80000           mov ax,0  ('int', 9, 2576)
+0ade 8ec0             mov es,ax  
+0ae0 26c41e100a       les bx,es:[0A10h]  
+0ae5 9b               fwait  ('os', 4, 0)
+0ae6 26dd879700       fld st,qword ptr es:[bx+97h]  
+0aeb 9b               fwait  ('os', 5, 0)
+0aec d9e8             fld1  
+0aee 9b               fwait  ('os', 5, 0)
+0aef dee9             fsubp  
+0af1 b80000           mov ax,0  ('int', 9, 2576)
+0af4 8ec0             mov es,ax  
+0af6 26c41e100a       les bx,es:[0A10h]  
+0afb 9b               fwait  ('os', 4, 0)
+0afc 26dd9f9700       fstp qword ptr es:[bx+97h],st  
+0b01 90               nop  ('os', 6, 0)
+0b02 9b               fwait  
+0b03 e9f300           jmp 0BF9h  
+0b06 e9f000           jmp 0BF9h  
+0b09 9affff0000       call far 0FFFFh,0  ('int', 4, 557)
+0b0e b80000           mov ax,0  ('int', 9, 2576)
+0b11 8ec0             mov es,ax  
+0b13 26c41e100a       les bx,es:[0A10h]  
+0b18 9b               fwait  ('os', 4, 0)
+0b19 26dd879700       fld st,qword ptr es:[bx+97h]  
+0b1e 9b               fwait  ('os', 5, 0)
+0b1f d8361000         fdiv st,dword ptr [10h]  
+0b23 9b               fwait  ('os', 5, 0)
+0b24 dec9             fmulp  
+0b26 b80000           mov ax,0  ('int', 9, 2576)
+0b29 8ec0             mov es,ax  
+0b2b 26c41e100a       les bx,es:[0A10h]  
+0b30 9b               fwait  ('os', 4, 0)
+0b31 26dd879700       fld st,qword ptr es:[bx+97h]  
+0b36 9b               fwait  ('os', 5, 0)
+0b37 d8364d00         fdiv st,dword ptr [4Dh]  
+0b3b 9b               fwait  ('os', 5, 0)
+0b3c dec1             faddp  
+0b3e 83ec08           sub sp,8  
+0b41 9b               fwait  ('os', 5, 0)
+0b42 dd5ebe           fstp qword ptr [bp-42h],st  
+0b45 90               nop  ('os', 6, 0)
+0b46 9b               fwait  
+0b47 9affff0000       call far 0FFFFh,0  ('int', 1, 2966)
+0b4c 83c408           add sp,8  
+0b4f 9b               fwait  ('os', 5, 0)
+0b50 dd5ef0           fstp qword ptr [bp-10h],st  
+0b53 b80000           mov ax,0  ('int', 9, 2576)
+0b56 8ec0             mov es,ax  
+0b58 90               nop  ('os', 6, 0)
+0b59 9b               fwait  
+0b5a 26c41e100a       les bx,es:[0A10h]  
+0b5f 9b               fwait  ('os', 4, 0)
+0b60 26dd879700       fld st,qword ptr es:[bx+97h]  
+0b65 9b               fwait  ('os', 5, 0)
+0b66 dc66f0           fsub st,qword ptr [bp-10h]  
+0b69 b80000           mov ax,0  ('int', 9, 2576)
+0b6c 8ec0             mov es,ax  
+0b6e 26c41e100a       les bx,es:[0A10h]  
+0b73 9b               fwait  ('os', 4, 0)
+0b74 26dd9f9700       fstp qword ptr es:[bx+97h],st  
+0b79 b80000           mov ax,0  ('int', 9, 2552)
+0b7c 8ec0             mov es,ax  
+0b7e 90               nop  ('os', 6, 0)
+0b7f 9b               fwait  
+0b80 26c41ef809       les bx,es:[9F8h]  
+0b85 26837f6404       cmp word ptr es:[bx+64h],4  
+0b8a 7505             jne short 0B91h  
+0b8c 9b               fwait  ('os', 5, 0)
+0b8d d9ee             fldz  
+0b8f eb56             jmp short 0BE7h  
+0b91 b80000           mov ax,0  ('int', 9, 2576)
+0b94 8ec0             mov es,ax  
+0b96 26c41e100a       les bx,es:[0A10h]  
+0b9b 9b               fwait  ('os', 4, 0)
+0b9c 26dd878f00       fld st,qword ptr es:[bx+8Fh]  
+0ba1 9b               fwait  ('os', 5, 0)
+0ba2 d8362400         fdiv st,dword ptr [24h]  
+0ba6 9b               fwait  ('os', 5, 0)
+0ba7 d9e8             fld1  
+0ba9 9b               fwait  ('os', 5, 0)
+0baa dec1             faddp  
+0bac 83ec08           sub sp,8  
+0baf 9b               fwait  ('os', 5, 0)
+0bb0 dd5ebe           fstp qword ptr [bp-42h],st  
+0bb3 90               nop  ('os', 6, 0)
+0bb4 9b               fwait  
+0bb5 9affff0000       call far 0FFFFh,0  ('int', 1, 2893)
+0bba 83c408           add sp,8  
+0bbd 9b               fwait  ('os', 5, 0)
+0bbe db7ee2           fstp tbyte ptr [bp-1Eh],st  
+0bc1 9affff0000       call far 0FFFFh,0  ('int', 4, 557)
+0bc6 9b               fwait  ('os', 5, 0)
+0bc7 db6ee2           fld st,tbyte ptr [bp-1Eh]  
+0bca 9b               fwait  ('os', 5, 0)
+0bcb dec9             fmulp  
+0bcd 9b               fwait  ('os', 5, 0)
+0bce d8063901         fadd st,dword ptr [139h]  
+0bd2 83ec08           sub sp,8  
+0bd5 9b               fwait  ('os', 5, 0)
+0bd6 dd5ebe           fstp qword ptr [bp-42h],st  
+0bd9 90               nop  ('os', 6, 0)
+0bda 9b               fwait  
+0bdb 9affff0000       call far 0FFFFh,0  ('int', 1, 2966)
+0be0 83c408           add sp,8  
+0be3 9b               fwait  ('os', 5, 0)
+0be4 dc4ef0           fmul st,qword ptr [bp-10h]  
+0be7 9b               fwait  ('os', 5, 0)
+0be8 dd5ef8           fstp qword ptr [bp-8],st  
+0beb 90               nop  ('os', 6, 0)
+0bec 9b               fwait  
+0bed 1e               push ds  
+0bee 68b501           push 1B5h  
+0bf1 9affff0000       call far 0FFFFh,0  ('int', 4, 14953)
+0bf6 83c404           add sp,4  
+0bf9 9b               fwait  ('os', 5, 0)
+0bfa dd46f8           fld st,qword ptr [bp-8]  
+0bfd 83ec08           sub sp,8  
+0c00 9b               fwait  ('os', 5, 0)
+0c01 dd5ebe           fstp qword ptr [bp-42h],st  
+0c04 90               nop  ('os', 6, 0)
+0c05 9b               fwait  
+0c06 9affff0000       call far 0FFFFh,0  ('int', 5, 4698)
+0c0b 83c408           add sp,8  
+0c0e e91705           jmp 1128h  
+0c11 b80000           mov ax,0  ('int', 9, 2576)
+0c14 8ec0             mov es,ax  
+0c16 26c41e100a       les bx,es:[0A10h]  
+0c1b 9b               fwait  ('os', 4, 0)
+0c1c 26dd879700       fld st,qword ptr es:[bx+97h]  
+0c21 9b               fwait  ('os', 5, 0)
+0c22 d81ec701         fcomp st,dword ptr [1C7h]  
+0c26 9b               fwait  ('os', 5, 0)
+0c27 dd7eec           fnstsw [bp-14h]  
+0c2a 90               nop  ('os', 6, 0)
+0c2b 9b               fwait  
+0c2c 8b46ec           mov ax,[bp-14h]  
+0c2f 9e               sahf  
+0c30 7303             jae short 0C35h  
+0c32 e93f04           jmp 1074h  
+0c35 b80000           mov ax,0  ('int', 9, 2576)
+0c38 8ec0             mov es,ax  
+0c3a 26c41e100a       les bx,es:[0A10h]  
+0c3f 9b               fwait  ('os', 4, 0)
+0c40 26dd879700       fld st,qword ptr es:[bx+97h]  
+0c45 9b               fwait  ('os', 5, 0)
+0c46 d826c701         fsub st,dword ptr [1C7h]  
+0c4a b80000           mov ax,0  ('int', 9, 2576)
+0c4d 8ec0             mov es,ax  
+0c4f 26c41e100a       les bx,es:[0A10h]  
+0c54 9b               fwait  ('os', 4, 0)
+0c55 26dd9f9700       fstp qword ptr es:[bx+97h],st  
+0c5a b80000           mov ax,0  ('int', 9, 2576)
+0c5d 8ec0             mov es,ax  
+0c5f 90               nop  ('os', 6, 0)
+0c60 9b               fwait  
+0c61 26c41e100a       les bx,es:[0A10h]  
+0c66 9b               fwait  ('os', 4, 0)
+0c67 26dd4767         fld st,qword ptr es:[bx+67h]  
+0c6b b80000           mov ax,0  ('int', 9, 2576)
+0c6e 8ec0             mov es,ax  
+0c70 26c41e100a       les bx,es:[0A10h]  
+0c75 9b               fwait  ('os', 4, 0)
+0c76 26dc476f         fadd st,qword ptr es:[bx+6Fh]  
+0c7a 9b               fwait  ('os', 5, 0)
+0c7b dc0ecb01         fmul st,qword ptr [1CBh]  
+0c7f 9b               fwait  ('os', 5, 0)
+0c80 d8064501         fadd st,dword ptr [145h]  
+0c84 b80000           mov ax,0  ('int', 9, 2576)
+0c87 8ec0             mov es,ax  
+0c89 26c41e100a       les bx,es:[0A10h]  
+0c8e 9b               fwait  ('os', 4, 0)
+0c8f 26dd9f1a01       fstp qword ptr es:[bx+11Ah],st  
+0c94 1e               push ds  
+0c95 68d301           push 1D3h  
+0c98 90               nop  ('os', 6, 0)
+0c99 9b               fwait  
+0c9a e98afc           jmp 0927h  
+0c9d b80000           mov ax,0  ('int', 9, 2576)
+0ca0 8ec0             mov es,ax  
+0ca2 26c41e100a       les bx,es:[0A10h]  
+0ca7 9b               fwait  ('os', 4, 0)
+0ca8 26dd879700       fld st,qword ptr es:[bx+97h]  
+0cad 9b               fwait  ('os', 5, 0)
+0cae d81ee301         fcomp st,dword ptr [1E3h]  
+0cb2 9b               fwait  ('os', 5, 0)
+0cb3 dd7eec           fnstsw [bp-14h]  
+0cb6 90               nop  ('os', 6, 0)
+0cb7 9b               fwait  
+0cb8 8b46ec           mov ax,[bp-14h]  
+0cbb 9e               sahf  
+0cbc 7303             jae short 0CC1h  
+0cbe e9b303           jmp 1074h  
+0cc1 b80000           mov ax,0  ('int', 9, 2576)
+0cc4 8ec0             mov es,ax  
+0cc6 26c41e100a       les bx,es:[0A10h]  
+0ccb 9b               fwait  ('os', 4, 0)
+0ccc 26dd879700       fld st,qword ptr es:[bx+97h]  
+0cd1 9b               fwait  ('os', 5, 0)
+0cd2 d826e301         fsub st,dword ptr [1E3h]  
+0cd6 b80000           mov ax,0  ('int', 9, 2576)
+0cd9 8ec0             mov es,ax  
+0cdb 26c41e100a       les bx,es:[0A10h]  
+0ce0 9b               fwait  ('os', 4, 0)
+0ce1 26dd9f9700       fstp qword ptr es:[bx+97h],st  
+0ce6 90               nop  ('os', 6, 0)
+0ce7 9b               fwait  
+0ce8 9affff0000       call far 0FFFFh,0  ('int', 4, 557)
+0ced 9b               fwait  ('os', 5, 0)
+0cee d80e9d00         fmul st,dword ptr [9Dh]  
+0cf2 9b               fwait  ('os', 5, 0)
+0cf3 d9ee             fldz  
+0cf5 9b               fwait  ('os', 5, 0)
+0cf6 dec1             faddp  
+0cf8 83ec08           sub sp,8  
+0cfb 9b               fwait  ('os', 5, 0)
+0cfc dd5ebe           fstp qword ptr [bp-42h],st  
+0cff 90               nop  ('os', 6, 0)
+0d00 9b               fwait  
+0d01 9affff0000       call far 0FFFFh,0  ('int', 1, 2966)
+0d06 83c408           add sp,8  
+0d09 9affff0000       call far 0FFFFh,0  ('int', 1, 3723)
+0d0e 8946ee           mov [bp-12h],ax  
+0d11 b80000           mov ax,0  ('int', 9, 2576)
+0d14 8ec0             mov es,ax  
+0d16 26a1100a         mov ax,es:[0A10h]  
+0d1a 052a01           add ax,12Ah  
+0d1d 26ff36120a       push word ptr es:[0A12h]  
+0d22 50               push ax  
+0d23 16               push ss  
+0d24 8d46c8           lea ax,[bp-38h]  
+0d27 50               push ax  
+0d28 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 574)
+0d2d 83c408           add sp,8  
+0d30 ff76ee           push word ptr [bp-12h]  
+0d33 9affff0000       call far 0FFFFh,0  ('int', 5, 5325)
+0d38 59               pop cx  
+0d39 b8ffff           mov ax,0FFFFh  ('imp', 'MAJORBBS', 628)
+0d3c 8ec0             mov es,ax  
+0d3e 26a10000         mov ax,es:[0]  ('imp', 'MAJORBBS', 628)
+0d42 c1e007           shl ax,7  
+0d45 ba0000           mov dx,0  ('int', 9, 2556)
+0d48 8ec2             mov es,dx  
+0d4a 268b16fe09       mov dx,es:[9FEh]  
+0d4f 268b1efc09       mov bx,es:[9FCh]  
+0d54 03d8             add bx,ax  
+0d56 b80000           mov ax,0  ('int', 9, 2552)
+0d59 8ec0             mov es,ax  
+0d5b 268916fa09       mov es:[9FAh],dx  
+0d60 26891ef809       mov es:[9F8h],bx  
+0d65 b80000           mov ax,0  ('int', 9, 2576)
+0d68 8ec0             mov es,ax  
+0d6a 26a1100a         mov ax,es:[0A10h]  
+0d6e 052a01           add ax,12Ah  
+0d71 26ff36120a       push word ptr es:[0A12h]  
+0d76 50               push ax  
+0d77 16               push ss  
+0d78 8d46c8           lea ax,[bp-38h]  
+0d7b 50               push ax  
+0d7c 1e               push ds  
+0d7d 68e701           push 1E7h  
+0d80 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 559)
+0d85 83c40c           add sp,0Ch  
+0d88 e9e300           jmp 0E6Eh  
+0d8b b80000           mov ax,0  ('int', 9, 2576)
+0d8e 8ec0             mov es,ax  
+0d90 26c41e100a       les bx,es:[0A10h]  
+0d95 9b               fwait  ('os', 4, 0)
+0d96 26dd879700       fld st,qword ptr es:[bx+97h]  
+0d9b 9b               fwait  ('os', 5, 0)
+0d9c d81e4d01         fcomp st,dword ptr [14Dh]  
+0da0 9b               fwait  ('os', 5, 0)
+0da1 dd7eec           fnstsw [bp-14h]  
+0da4 90               nop  ('os', 6, 0)
+0da5 9b               fwait  
+0da6 8b46ec           mov ax,[bp-14h]  
+0da9 9e               sahf  
+0daa 7303             jae short 0DAFh  
+0dac e9c502           jmp 1074h  
+0daf b80000           mov ax,0  ('int', 9, 2576)
+0db2 8ec0             mov es,ax  
+0db4 26c41e100a       les bx,es:[0A10h]  
+0db9 9b               fwait  ('os', 4, 0)
+0dba 26dd879700       fld st,qword ptr es:[bx+97h]  
+0dbf 9b               fwait  ('os', 5, 0)
+0dc0 d8264d01         fsub st,dword ptr [14Dh]  
+0dc4 b80000           mov ax,0  ('int', 9, 2576)
+0dc7 8ec0             mov es,ax  
+0dc9 26c41e100a       les bx,es:[0A10h]  
+0dce 9b               fwait  ('os', 4, 0)
+0dcf 26dd9f9700       fstp qword ptr es:[bx+97h],st  
+0dd4 b80000           mov ax,0  ('int', 9, 2576)
+0dd7 8ec0             mov es,ax  
+0dd9 90               nop  ('os', 6, 0)
+0dda 9b               fwait  
+0ddb 26c41e100a       les bx,es:[0A10h]  
+0de0 9b               fwait  ('os', 4, 0)
+0de1 26dd4747         fld st,qword ptr es:[bx+47h]  
+0de5 b80000           mov ax,0  ('int', 9, 2576)
+0de8 8ec0             mov es,ax  
+0dea 26c41e100a       les bx,es:[0A10h]  
+0def 9b               fwait  ('os', 4, 0)
+0df0 26dc474f         fadd st,qword ptr es:[bx+4Fh]  
+0df4 9b               fwait  ('os', 5, 0)
+0df5 dc0e0302         fmul st,qword ptr [203h]  
+0df9 9b               fwait  ('os', 5, 0)
+0dfa d8061400         fadd st,dword ptr [14h]  
+0dfe b80000           mov ax,0  ('int', 9, 2576)
+0e01 8ec0             mov es,ax  
+0e03 26c41e100a       les bx,es:[0A10h]  
+0e08 9b               fwait  ('os', 4, 0)
+0e09 26dc6757         fsub st,qword ptr es:[bx+57h]  
+0e0d 9b               fwait  ('os', 5, 0)
+0e0e d8361000         fdiv st,dword ptr [10h]  
+0e12 b80000           mov ax,0  ('int', 9, 2576)
+0e15 8ec0             mov es,ax  
+0e17 26c41e100a       les bx,es:[0A10h]  
+0e1c 9b               fwait  ('os', 4, 0)
+0e1d 26dc4757         fadd st,qword ptr es:[bx+57h]  
+0e21 b80000           mov ax,0  ('int', 9, 2576)
+0e24 8ec0             mov es,ax  
+0e26 26c41e100a       les bx,es:[0A10h]  
+0e2b 9b               fwait  ('os', 4, 0)
+0e2c 26dd5f57         fstp qword ptr es:[bx+57h],st  
+0e30 b80000           mov ax,0  ('int', 9, 2576)
+0e33 8ec0             mov es,ax  
+0e35 90               nop  ('os', 6, 0)
+0e36 9b               fwait  
+0e37 26c41e100a       les bx,es:[0A10h]  
+0e3c 9b               fwait  ('os', 4, 0)
+0e3d 26dd4757         fld st,qword ptr es:[bx+57h]  
+0e41 83ec08           sub sp,8  
+0e44 9b               fwait  ('os', 5, 0)
+0e45 dd5ebe           fstp qword ptr [bp-42h],st  
+0e48 1e               push ds  
+0e49 680b02           push 20Bh  
+0e4c 680000           push 0  ('int', 9, 1490)
+0e4f 68d205           push 5D2h  
+0e52 90               nop  ('os', 6, 0)
+0e53 9b               fwait  
+0e54 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 560)
+0e59 83c410           add sp,10h  
+0e5c 680000           push 0  ('int', 9, 1490)
+0e5f 68d205           push 5D2h  
+0e62 1e               push ds  
+0e63 688200           push 82h  
+0e66 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 559)
+0e6b 83c408           add sp,8  
+0e6e 52               push dx  
+0e6f 50               push ax  
+0e70 e9b4fa           jmp 0927h  
+0e73 b80000           mov ax,0  ('int', 9, 2576)
+0e76 8ec0             mov es,ax  
+0e78 26c41e100a       les bx,es:[0A10h]  
+0e7d 9b               fwait  ('os', 4, 0)
+0e7e 26dd879700       fld st,qword ptr es:[bx+97h]  
+0e83 9b               fwait  ('os', 5, 0)
+0e84 d81e2b02         fcomp st,dword ptr [22Bh]  
+0e88 9b               fwait  ('os', 5, 0)
+0e89 dd7eec           fnstsw [bp-14h]  
+0e8c 90               nop  ('os', 6, 0)
+0e8d 9b               fwait  
+0e8e 8b46ec           mov ax,[bp-14h]  
+0e91 9e               sahf  
+0e92 7303             jae short 0E97h  
+0e94 e9dd01           jmp 1074h  
+0e97 b80000           mov ax,0  ('int', 9, 2576)
+0e9a 8ec0             mov es,ax  
+0e9c 26c41e100a       les bx,es:[0A10h]  
+0ea1 9b               fwait  ('os', 4, 0)
+0ea2 26dd879700       fld st,qword ptr es:[bx+97h]  
+0ea7 9b               fwait  ('os', 5, 0)
+0ea8 d8262b02         fsub st,dword ptr [22Bh]  
+0eac b80000           mov ax,0  ('int', 9, 2576)
+0eaf 8ec0             mov es,ax  
+0eb1 26c41e100a       les bx,es:[0A10h]  
+0eb6 9b               fwait  ('os', 4, 0)
+0eb7 26dd9f9700       fstp qword ptr es:[bx+97h],st  
+0ebc b80000           mov ax,0  ('int', 9, 2576)
+0ebf 8ec0             mov es,ax  
+0ec1 90               nop  ('os', 6, 0)
+0ec2 9b               fwait  
+0ec3 26c41e100a       les bx,es:[0A10h]  
+0ec8 9b               fwait  ('os', 4, 0)
+0ec9 26dd4777         fld st,qword ptr es:[bx+77h]  
+0ecd b80000           mov ax,0  ('int', 9, 2576)
+0ed0 8ec0             mov es,ax  
+0ed2 26c41e100a       les bx,es:[0A10h]  
+0ed7 9b               fwait  ('os', 4, 0)
+0ed8 26dc477f         fadd st,qword ptr es:[bx+7Fh]  
+0edc 9b               fwait  ('os', 5, 0)
+0edd dc0e0302         fmul st,qword ptr [203h]  
+0ee1 9b               fwait  ('os', 5, 0)
+0ee2 d8061400         fadd st,dword ptr [14h]  
+0ee6 b80000           mov ax,0  ('int', 9, 2576)
+0ee9 8ec0             mov es,ax  
+0eeb 26c41e100a       les bx,es:[0A10h]  
+0ef0 9b               fwait  ('os', 4, 0)
+0ef1 26dca78700       fsub st,qword ptr es:[bx+87h]  
+0ef6 9b               fwait  ('os', 5, 0)
+0ef7 d8361000         fdiv st,dword ptr [10h]  
+0efb b80000           mov ax,0  ('int', 9, 2576)
+0efe 8ec0             mov es,ax  
+0f00 26c41e100a       les bx,es:[0A10h]  
+0f05 9b               fwait  ('os', 4, 0)
+0f06 26dc878700       fadd st,qword ptr es:[bx+87h]  
+0f0b b80000           mov ax,0  ('int', 9, 2576)
+0f0e 8ec0             mov es,ax  
+0f10 26c41e100a       les bx,es:[0A10h]  
+0f15 9b               fwait  ('os', 4, 0)
+0f16 26dd9f8700       fstp qword ptr es:[bx+87h],st  
+0f1b 1e               push ds  
+0f1c 682f02           push 22Fh  
+0f1f 90               nop  ('os', 6, 0)
+0f20 9b               fwait  
+0f21 e903fa           jmp 0927h  
+0f24 b80000           mov ax,0  ('int', 9, 2576)
+0f27 8ec0             mov es,ax  
+0f29 26c41e100a       les bx,es:[0A10h]  
+0f2e 9b               fwait  ('os', 4, 0)
+0f2f 26dd879700       fld st,qword ptr es:[bx+97h]  
+0f34 9b               fwait  ('os', 5, 0)
+0f35 d81e4602         fcomp st,dword ptr [246h]  
+0f39 9b               fwait  ('os', 5, 0)
+0f3a dd7eec           fnstsw [bp-14h]  
+0f3d 90               nop  ('os', 6, 0)
+0f3e 9b               fwait  
+0f3f 8b46ec           mov ax,[bp-14h]  
+0f42 9e               sahf  
+0f43 7303             jae short 0F48h  
+0f45 e92c01           jmp 1074h  
+0f48 b80000           mov ax,0  ('int', 9, 2576)
+0f4b 8ec0             mov es,ax  
+0f4d 26c41e100a       les bx,es:[0A10h]  
+0f52 9b               fwait  ('os', 4, 0)
+0f53 26dd879700       fld st,qword ptr es:[bx+97h]  
+0f58 9b               fwait  ('os', 5, 0)
+0f59 d8264602         fsub st,dword ptr [246h]  
+0f5d b80000           mov ax,0  ('int', 9, 2576)
+0f60 8ec0             mov es,ax  
+0f62 26c41e100a       les bx,es:[0A10h]  
+0f67 9b               fwait  ('os', 4, 0)
+0f68 26dd9f9700       fstp qword ptr es:[bx+97h],st  
+0f6d 90               nop  ('os', 6, 0)
+0f6e 9b               fwait  
+0f6f 9affff0000       call far 0FFFFh,0  ('int', 4, 557)
+0f74 b80000           mov ax,0  ('int', 9, 2552)
+0f77 8ec0             mov es,ax  
+0f79 26c41ef809       les bx,es:[9F8h]  
+0f7e 9b               fwait  ('os', 4, 0)
+0f7f 26dd4722         fld st,qword ptr es:[bx+22h]  
+0f83 9b               fwait  ('os', 5, 0)
+0f84 d8364a02         fdiv st,dword ptr [24Ah]  
+0f88 9b               fwait  ('os', 5, 0)
+0f89 dec9             fmulp  
+0f8b b80000           mov ax,0  ('int', 9, 2576)
+0f8e 8ec0             mov es,ax  
+0f90 26c41e100a       les bx,es:[0A10h]  
+0f95 9b               fwait  ('os', 4, 0)
+0f96 26dd879f00       fld st,qword ptr es:[bx+9Fh]  
+0f9b b80000           mov ax,0  ('int', 9, 2576)
+0f9e 8ec0             mov es,ax  
+0fa0 26c41e100a       les bx,es:[0A10h]  
+0fa5 9b               fwait  ('os', 4, 0)
+0fa6 26dc878f00       fadd st,qword ptr es:[bx+8Fh]  
+0fab 9b               fwait  ('os', 5, 0)
+0fac ded9             fcompp  
+0fae 9b               fwait  ('os', 5, 0)
+0faf dd7eec           fnstsw [bp-14h]  
+0fb2 90               nop  ('os', 6, 0)
+0fb3 9b               fwait  
+0fb4 8b46ec           mov ax,[bp-14h]  
+0fb7 9e               sahf  
+0fb8 7336             jae short 0FF0h  
+0fba 1e               push ds  
+0fbb 684e02           push 24Eh  
+0fbe 9affff0000       call far 0FFFFh,0  ('int', 4, 14953)
+0fc3 83c404           add sp,4  
+0fc6 6a03             push 3  
+0fc8 9b               fwait  ('os', 5, 0)
+0fc9 d9ee             fldz  
+0fcb 83ec08           sub sp,8  
+0fce 9b               fwait  ('os', 5, 0)
+0fcf dd5ebc           fstp qword ptr [bp-44h],st  
+0fd2 9b               fwait  ('os', 5, 0)
+0fd3 d9ee             fldz  
+0fd5 90               nop  ('os', 6, 0)
+0fd6 9b               fwait  
+0fd7 83ec08           sub sp,8  
+0fda 9b               fwait  ('os', 5, 0)
+0fdb dd5eb4           fstp qword ptr [bp-4Ch],st  
+0fde 90               nop  ('os', 6, 0)
+0fdf 9b               fwait  
+0fe0 9affff0000       call far 0FFFFh,0  ('int', 4, 2427)
+0fe5 83c412           add sp,12h  
+0fe8 9affff0000       call far 0FFFFh,0  ('int', 5, 4610)
+0fed e93801           jmp 1128h  
+0ff0 b80000           mov ax,0  ('int', 9, 2576)
+0ff3 8ec0             mov es,ax  
+0ff5 26a1100a         mov ax,es:[0A10h]  
+0ff9 052a01           add ax,12Ah  
+0ffc 26ff36120a       push word ptr es:[0A12h]  
+1001 50               push ax  
+1002 1e               push ds  
+1003 686302           push 263h  
+1006 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 559)
+100b 83c408           add sp,8  
+100e 52               push dx  
+100f 50               push ax  
+1010 9affff0000       call far 0FFFFh,0  ('int', 4, 14953)
+1015 83c404           add sp,4  
+1018 9affff0000       call far 0FFFFh,0  ('int', 4, 557)
+101d 9b               fwait  ('os', 5, 0)
+101e dc1e7602         fcomp st,qword ptr [276h]  
+1022 9b               fwait  ('os', 5, 0)
+1023 dd7eec           fnstsw [bp-14h]  
+1026 90               nop  ('os', 6, 0)
+1027 9b               fwait  
+1028 8b46ec           mov ax,[bp-14h]  
+102b 9e               sahf  
+102c 7310             jae short 103Eh  
+102e b80000           mov ax,0  ('int', 9, 2552)
+1031 8ec0             mov es,ax  
+1033 26c41ef809       les bx,es:[9F8h]  
+1038 26c747620000     mov word ptr es:[bx+62h],0  
+103e b80000           mov ax,0  ('int', 9, 2552)
+1041 8ec0             mov es,ax  
+1043 26c41ef809       les bx,es:[9F8h]  
+1048 9b               fwait  ('os', 5, 0)
+1049 d9ee             fldz  
+104b 9b               fwait  ('os', 4, 0)
+104c 26dd5f1a         fstp qword ptr es:[bx+1Ah],st  
+1050 e9ca00           jmp 111Dh  
+1053 b80000           mov ax,0  ('int', 9, 2576)
+1056 8ec0             mov es,ax  
+1058 26c41e100a       les bx,es:[0A10h]  
+105d 9b               fwait  ('os', 4, 0)
+105e 26dd879700       fld st,qword ptr es:[bx+97h]  
+1063 9b               fwait  ('os', 5, 0)
+1064 d81e7e02         fcomp st,dword ptr [27Eh]  
+1068 9b               fwait  ('os', 5, 0)
+1069 dd7eec           fnstsw [bp-14h]  
+106c 90               nop  ('os', 6, 0)
+106d 9b               fwait  
+106e 8b46ec           mov ax,[bp-14h]  
+1071 9e               sahf  
+1072 730e             jae short 1082h  
+1074 680000           push 0  ('int', 9, 1371)
+1077 685b05           push 55Bh  
+107a 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 474)
+107f e9aaf8           jmp 092Ch  
+1082 b80000           mov ax,0  ('int', 9, 2576)
+1085 8ec0             mov es,ax  
+1087 26c41e100a       les bx,es:[0A10h]  
+108c 9b               fwait  ('os', 4, 0)
+108d 26dd879700       fld st,qword ptr es:[bx+97h]  
+1092 9b               fwait  ('os', 5, 0)
+1093 d8267e02         fsub st,dword ptr [27Eh]  
+1097 b80000           mov ax,0  ('int', 9, 2576)
+109a 8ec0             mov es,ax  
+109c 26c41e100a       les bx,es:[0A10h]  
+10a1 9b               fwait  ('os', 4, 0)
+10a2 26dd9f9700       fstp qword ptr es:[bx+97h],st  
+10a7 90               nop  ('os', 6, 0)
+10a8 9b               fwait  
+10a9 9affff0000       call far 0FFFFh,0  ('int', 4, 557)
+10ae b80000           mov ax,0  ('int', 9, 2552)
+10b1 8ec0             mov es,ax  
+10b3 26c41ef809       les bx,es:[9F8h]  
+10b8 9b               fwait  ('os', 4, 0)
+10b9 26dd4722         fld st,qword ptr es:[bx+22h]  
+10bd 9b               fwait  ('os', 5, 0)
+10be d8368202         fdiv st,dword ptr [282h]  
+10c2 9b               fwait  ('os', 5, 0)
+10c3 dec9             fmulp  
+10c5 b80000           mov ax,0  ('int', 9, 2576)
+10c8 8ec0             mov es,ax  
+10ca 26c41e100a       les bx,es:[0A10h]  
+10cf 9b               fwait  ('os', 4, 0)
+10d0 26dc9f8f00       fcomp st,qword ptr es:[bx+8Fh]  
+10d5 9b               fwait  ('os', 5, 0)
+10d6 dd7eec           fnstsw [bp-14h]  
+10d9 90               nop  ('os', 6, 0)
+10da 9b               fwait  
+10db 8b46ec           mov ax,[bp-14h]  
+10de 9e               sahf  
+10df 7340             jae short 1121h  
+10e1 b80000           mov ax,0  ('int', 9, 2576)
+10e4 8ec0             mov es,ax  
+10e6 26a1100a         mov ax,es:[0A10h]  
+10ea 052a01           add ax,12Ah  
+10ed 26ff36120a       push word ptr es:[0A12h]  
+10f2 50               push ax  
+10f3 1e               push ds  
+10f4 688602           push 286h  
+10f7 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 559)
+10fc 83c408           add sp,8  
+10ff 52               push dx  
+1100 50               push ax  
+1101 9affff0000       call far 0FFFFh,0  ('int', 4, 14953)
+1106 83c404           add sp,4  
+1109 b80000           mov ax,0  ('int', 9, 2552)
+110c 8ec0             mov es,ax  
+110e 26c41ef809       les bx,es:[9F8h]  
+1113 9b               fwait  ('os', 5, 0)
+1114 dd069202         fld st,qword ptr [292h]  
+1118 9b               fwait  ('os', 4, 0)
+1119 26dd5f12         fstp qword ptr es:[bx+12h],st  
+111d 90               nop  ('os', 6, 0)
+111e 9b               fwait  
+111f eb07             jmp short 1128h  
+1121 1e               push ds  
+1122 689a02           push 29Ah  
+1125 e9fff7           jmp 0927h  
+1128 1f               pop ds  
+1129 c9               leave  
+112a cb               ret far  
+112b 8c09             mov [bx+di],cs  
+112d 090b             or [bp+di],cx  
+112f 110c             adc [si],cx  
+1131 9d               popf  
+1132 0c8b             or al,8Bh  
+1134 0d730e           or ax,0E73h  
+1137 240f             and al,0Fh  
+1139 53               push bx  
+113a 10f2             adc dl,dh  
+113c 07               pop es  
+113d 1a08             sbb cl,[bx+si]  
+113f 41               inc cx  
+1140 086808           or [bx+si+8],ch  
+1143 8f08b208d5       (bad)  
+1148 08f8             or al,bh  
+114a 08558b           or [di-75h],dl  
+114d ec               in al,dx  
+114e 56               push si  
+114f 57               push di  
+1150 1e               push ds  
+1151 b8ffff           mov ax,0FFFFh  ('int', 13, 0)
+1154 8ed8             mov ds,ax  
+1156 33f6             xor si,si  
+1158 33ff             xor di,di  
+115a eb21             jmp short 117Dh  
+115c 8bc6             mov ax,si  
+115e 03c2             add ax,dx  
+1160 3b460a           cmp ax,[bp+0Ah]  
+1163 7304             jae short 1169h  
+1165 03f2             add si,dx  
+1167 eb14             jmp short 117Dh  
+1169 8bc7             mov ax,di  
+116b 03c6             add ax,si  
+116d c45e06           les bx,[bp+6]  
+1170 03d8             add bx,ax  
+1172 26c6070a         mov byte ptr es:[bx],0Ah  
+1176 8bc6             mov ax,si  
+1178 40               inc ax  
+1179 03f8             add di,ax  
+117b 33f6             xor si,si  
+117d 8bc6             mov ax,si  
+117f 03c7             add ax,di  
+1181 8b5606           mov dx,[bp+6]  
+1184 03d0             add dx,ax  
+1186 ff7608           push word ptr [bp+8]  
+1189 52               push dx  
+118a 9affff0000       call far 0FFFFh,0  ('int', 6, 4515)
+118f 83c404           add sp,4  
+1192 8bd0             mov dx,ax  
+1194 0bc0             or ax,ax  
+1196 75c4             jne short 115Ch  
+1198 8b5608           mov dx,[bp+8]  
+119b 8b4606           mov ax,[bp+6]  
+119e 1f               pop ds  
+119f 5f               pop di  
+11a0 5e               pop si  
+11a1 5d               pop bp  
+11a2 cb               ret far  
+11a3 55               push bp  
+11a4 8bec             mov bp,sp  
+11a6 56               push si  
+11a7 57               push di  
+11a8 1e               push ds  
+11a9 b8ffff           mov ax,0FFFFh  ('int', 13, 0)
+11ac 8ed8             mov ds,ax  
+11ae 33c9             xor cx,cx  
+11b0 33f6             xor si,si  
+11b2 c45e06           les bx,[bp+6]  
+11b5 268a07           mov al,es:[bx]  
+11b8 b400             mov ah,0  
+11ba 0bc0             or ax,ax  
+11bc 7516             jne short 11D4h  
+11be 33c0             xor ax,ax  
+11c0 eb61             jmp short 1223h  
+11c2 8e4608           mov es,[bp+8]  
+11c5 26803d0d         cmp byte ptr es:[di],0Dh  
+11c9 7507             jne short 11D2h  
+11cb 8e4608           mov es,[bp+8]  
+11ce 26c60520         mov byte ptr es:[di],20h  
+11d2 46               inc si  
+11d3 41               inc cx  
+11d4 c45e06           les bx,[bp+6]  
+11d7 03d9             add bx,cx  
+11d9 8bfb             mov di,bx  
+11db 268a07           mov al,es:[bx]  
+11de b400             mov ah,0  
+11e0 baffff           mov dx,0FFFFh  ('imp', 'MAJORBBS', 11)
+11e3 8bd8             mov bx,ax  
+11e5 8ec2             mov es,dx  
+11e7 268a870100       mov al,es:[bx+1]  ('imp', 'MAJORBBS', 11)
+11ec b400             mov ah,0  
+11ee a90100           test ax,1  
+11f1 75cf             jne short 11C2h  
+11f3 eb01             jmp short 11F6h  
+11f5 46               inc si  
+11f6 c45e06           les bx,[bp+6]  
+11f9 03d9             add bx,cx  
+11fb 26803f00         cmp byte ptr es:[bx],0  
+11ff 7420             je short 1221h  
+1201 8bc1             mov ax,cx  
+1203 41               inc cx  
+1204 c45e06           les bx,[bp+6]  
+1207 03d8             add bx,ax  
+1209 268a07           mov al,es:[bx]  
+120c b400             mov ah,0  
+120e baffff           mov dx,0FFFFh  ('imp', 'MAJORBBS', 11)
+1211 8bd8             mov bx,ax  
+1213 8ec2             mov es,dx  
+1215 268a870100       mov al,es:[bx+1]  ('imp', 'MAJORBBS', 11)
+121a b400             mov ah,0  
+121c a90100           test ax,1  
+121f 74d4             je short 11F5h  
+1221 8bc6             mov ax,si  
+1223 1f               pop ds  
+1224 5f               pop di  
+1225 5e               pop si  
+1226 5d               pop bp  
+1227 cb               ret far  
+1228 c80a0400         enter 40Ah,0  
+122c 56               push si  
+122d 57               push di  
+122e 1e               push ds  
+122f b8ffff           mov ax,0FFFFh  ('int', 13, 0)
+1232 8ed8             mov ds,ax  
+1234 8b760a           mov si,[bp+0Ah]  
+1237 33ff             xor di,di  
+1239 c686f6fb00       mov byte ptr [bp-40Ah],0  
+123e 56               push si  
+123f ff7608           push word ptr [bp+8]  
+1242 ff7606           push word ptr [bp+6]  
+1245 0e               push cs  
+1246 e802ff           call 114Bh  
+1249 83c406           add sp,6  
+124c 8b4608           mov ax,[bp+8]  
+124f 8b5606           mov dx,[bp+6]  
+1252 eb7b             jmp short 12CFh  
+1254 6a0d             push 0Dh  
+1256 ff76fe           push word ptr [bp-2]  
+1259 ff76fc           push word ptr [bp-4]  
+125c 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 572)
+1261 83c406           add sp,6  
+1264 8956fa           mov [bp-6],dx  
+1267 8946f8           mov [bp-8],ax  
+126a 8b46f8           mov ax,[bp-8]  
+126d 0b46fa           or ax,[bp-6]  
+1270 7519             jne short 128Bh  
+1272 bf0100           mov di,1  
+1275 6a00             push 0  
+1277 ff76fe           push word ptr [bp-2]  
+127a ff76fc           push word ptr [bp-4]  
+127d 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 572)
+1282 83c406           add sp,6  
+1285 8956fa           mov [bp-6],dx  
+1288 8946f8           mov [bp-8],ax  
+128b 8b56f8           mov dx,[bp-8]  
+128e 33c0             xor ax,ax  
+1290 2b56fc           sub dx,[bp-4]  
+1293 1d0000           sbb ax,0  
+1296 8bc6             mov ax,si  
+1298 2bc2             sub ax,dx  
+129a d1e8             shr ax,1  
+129c 8946f6           mov [bp-0Ah],ax  
+129f ff76fe           push word ptr [bp-2]  
+12a2 ff76fc           push word ptr [bp-4]  
+12a5 52               push dx  
+12a6 52               push dx  
+12a7 6a20             push 20h  
+12a9 ff76f6           push word ptr [bp-0Ah]  
+12ac 1e               push ds  
+12ad 680000           push 0  
+12b0 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 559)
+12b5 83c410           add sp,10h  
+12b8 52               push dx  
+12b9 50               push ax  
+12ba 16               push ss  
+12bb 8d86f6fb         lea ax,[bp-40Ah]  
+12bf 50               push ax  
+12c0 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 571)
+12c5 83c408           add sp,8  
+12c8 8b46fa           mov ax,[bp-6]  
+12cb 8b56f8           mov dx,[bp-8]  
+12ce 42               inc dx  
+12cf 8946fe           mov [bp-2],ax  
+12d2 8956fc           mov [bp-4],dx  
+12d5 0bff             or di,di  
+12d7 7503             jne short 12DCh  
+12d9 e978ff           jmp 1254h  
+12dc 8cd2             mov dx,ss  
+12de 8d86f6fb         lea ax,[bp-40Ah]  
+12e2 1f               pop ds  
+12e3 5f               pop di  
+12e4 5e               pop si  
+12e5 c9               leave  
+12e6 cb               ret far  
+12e7 1e               push ds  
+12e8 b8ffff           mov ax,0FFFFh  ('int', 14, 0)
+12eb 8ed8             mov ds,ax  
+12ed 68ffff           push 0FFFFh  ('int', 6, 4839)
+12f0 680f13           push 130Fh  
+12f3 6a0a             push 0Ah  
+12f5 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 516)
+12fa 83c406           add sp,6  
+12fd 68ffff           push 0FFFFh  ('int', 6, 4839)
+1300 688713           push 1387h  
+1303 6a01             push 1  
+1305 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 516)
+130a 83c406           add sp,6  
+130d 1f               pop ds  
+130e cb               ret far  
+130f 1e               push ds  
+1310 b8ffff           mov ax,0FFFFh  ('int', 14, 0)
+1313 8ed8             mov ds,ax  
+1315 b80000           mov ax,0  ('int', 9, 2568)
+1318 8ec0             mov es,ax  
+131a 26a10a0a         mov ax,es:[0A0Ah]  
+131e 268b16080a       mov dx,es:[0A08h]  
+1323 bb0000           mov bx,0  ('int', 9, 2564)
+1326 8ec3             mov es,bx  
+1328 26a3060a         mov es:[0A06h],ax  
+132c 268916040a       mov es:[0A04h],dx  
+1331 33d2             xor dx,dx  
+1333 eb34             jmp short 1369h  
+1335 b80000           mov ax,0  ('int', 9, 2564)
+1338 8ec0             mov es,ax  
+133a 26c41e040a       les bx,es:[0A04h]  
+133f 268b4733         mov ax,es:[bx+33h]  
+1343 250200           and ax,2  
+1346 0d0000           or ax,0  
+1349 7411             je short 135Ch  
+134b b80000           mov ax,0  ('int', 9, 2564)
+134e 8ec0             mov es,ax  
+1350 26c41e040a       les bx,es:[0A04h]  
+1355 26c78700010000   mov word ptr es:[bx+100h],0  
+135c b80000           mov ax,0  ('int', 9, 2564)
+135f 8ec0             mov es,ax  
+1361 268106040a9001   add word ptr es:[0A04h],190h  
+1368 42               inc dx  
+1369 b8ffff           mov ax,0FFFFh  ('imp', 'MAJORBBS', 437)
+136c 8ec0             mov es,ax  
+136e 2639160000       cmp es:[0],dx  ('imp', 'MAJORBBS', 437)
+1373 7fc0             jg short 1335h  
+1375 68ffff           push 0FFFFh  ('int', 6, 4839)
+1378 680f13           push 130Fh  
+137b 6a0a             push 0Ah  
+137d 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 516)
+1382 83c406           add sp,6  
+1385 1f               pop ds  
+1386 cb               ret far  
+1387 c8020000         enter 2,0  
+138b 56               push si  
+138c 1e               push ds  
+138d b8ffff           mov ax,0FFFFh  ('int', 14, 0)
+1390 8ed8             mov ds,ax  
+1392 b80000           mov ax,0  ('int', 9, 2568)
+1395 8ec0             mov es,ax  
+1397 26a10a0a         mov ax,es:[0A0Ah]  
+139b 268b16080a       mov dx,es:[0A08h]  
+13a0 bb0000           mov bx,0  ('int', 9, 2564)
+13a3 8ec3             mov es,bx  
+13a5 26a3060a         mov es:[0A06h],ax  
+13a9 268916040a       mov es:[0A04h],dx  
+13ae 33f6             xor si,si  
+13b0 e9ea03           jmp 179Dh  
+13b3 b80000           mov ax,0  ('int', 9, 2564)
+13b6 8ec0             mov es,ax  
+13b8 26c41e040a       les bx,es:[0A04h]  
+13bd 268b4733         mov ax,es:[bx+33h]  
+13c1 250200           and ax,2  
+13c4 0d0000           or ax,0  
+13c7 7503             jne short 13CCh  
+13c9 e9c403           jmp 1790h  
+13cc b80000           mov ax,0  ('int', 9, 2564)
+13cf 8ec0             mov es,ax  
+13d1 26c41e040a       les bx,es:[0A04h]  
+13d6 268387ed0001     add word ptr es:[bx+0EDh],1  
+13dc 268397ef0000     adc word ptr es:[bx+0EFh],0  
+13e2 b80000           mov ax,0  ('int', 9, 2564)
+13e5 8ec0             mov es,ax  
+13e7 26c41e040a       les bx,es:[0A04h]  
+13ec 2683bf060100     cmp word ptr es:[bx+106h],0  
+13f2 7503             jne short 13F7h  
+13f4 e99903           jmp 1790h  
+13f7 b80000           mov ax,0  ('int', 9, 2564)
+13fa 8ec0             mov es,ax  
+13fc 26c41e040a       les bx,es:[0A04h]  
+1401 268b9f0601       mov bx,es:[bx+106h]  
+1406 83eb03           sub bx,3  
+1409 83fb06           cmp bx,6  
+140c 7603             jbe short 1411h  
+140e e96203           jmp 1773h  
+1411 d1e3             shl bx,1  
+1413 2effa7c017       jmp word ptr cs:[bx+17C0h]  
+1418 b80000           mov ax,0  ('int', 9, 2564)
+141b 8ec0             mov es,ax  
+141d 26c41e040a       les bx,es:[0A04h]  
+1422 9b               fwait  ('os', 4, 0)
+1423 26dd87bf00       fld st,qword ptr es:[bx+0BFh]  
+1428 9b               fwait  ('os', 5, 0)
+1429 d8260000         fsub st,dword ptr [0]  
+142d b80000           mov ax,0  ('int', 9, 2564)
+1430 8ec0             mov es,ax  
+1432 26c41e040a       les bx,es:[0A04h]  
+1437 9b               fwait  ('os', 4, 0)
+1438 26dd9fbf00       fstp qword ptr es:[bx+0BFh],st  
+143d b80000           mov ax,0  ('int', 9, 2564)
+1440 8ec0             mov es,ax  
+1442 90               nop  ('os', 6, 0)
+1443 9b               fwait  
+1444 26c41e040a       les bx,es:[0A04h]  
+1449 9b               fwait  ('os', 4, 0)
+144a 26dd4767         fld st,qword ptr es:[bx+67h]  
+144e b80000           mov ax,0  ('int', 9, 2564)
+1451 8ec0             mov es,ax  
+1453 26c41e040a       les bx,es:[0A04h]  
+1458 9b               fwait  ('os', 4, 0)
+1459 26dc476f         fadd st,qword ptr es:[bx+6Fh]  
+145d b80000           mov ax,0  ('int', 9, 2564)
+1460 8ec0             mov es,ax  
+1462 26c41e040a       les bx,es:[0A04h]  
+1467 9b               fwait  ('os', 4, 0)
+1468 26dd5f5f         fstp qword ptr es:[bx+5Fh],st  
+146c 1e               push ds  
+146d 680400           push 4  
+1470 90               nop  ('os', 6, 0)
+1471 9b               fwait  
+1472 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 474)
+1477 83c404           add sp,4  
+147a e9f602           jmp 1773h  
+147d 1e               push ds  
+147e 682700           push 27h  
+1481 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 474)
+1486 83c404           add sp,4  
+1489 b80000           mov ax,0  ('int', 9, 2564)
+148c 8ec0             mov es,ax  
+148e 26c41e040a       les bx,es:[0A04h]  
+1493 2683bffa0000     cmp word ptr es:[bx+0FAh],0  
+1499 7e1e             jle short 14B9h  
+149b 1e               push ds  
+149c 684700           push 47h  
+149f 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 474)
+14a4 83c404           add sp,4  
+14a7 b80000           mov ax,0  ('int', 9, 2564)
+14aa 8ec0             mov es,ax  
+14ac 26c41e040a       les bx,es:[0A04h]  
+14b1 26ff8ffa00       dec word ptr es:[bx+0FAh]  
+14b6 e9ba02           jmp 1773h  
+14b9 1e               push ds  
+14ba 682500           push 25h  
+14bd 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 474)
+14c2 83c404           add sp,4  
+14c5 6a03             push 3  
+14c7 9b               fwait  ('os', 5, 0)
+14c8 d9ee             fldz  
+14ca 83ec08           sub sp,8  
+14cd 9b               fwait  ('os', 5, 0)
+14ce dd5ef0           fstp qword ptr [bp-10h],st  
+14d1 9b               fwait  ('os', 5, 0)
+14d2 d9ee             fldz  
+14d4 90               nop  ('os', 6, 0)
+14d5 9b               fwait  
+14d6 83ec08           sub sp,8  
+14d9 9b               fwait  ('os', 5, 0)
+14da dd5ee8           fstp qword ptr [bp-18h],st  
+14dd b80000           mov ax,0  ('int', 9, 2564)
+14e0 8ec0             mov es,ax  
+14e2 90               nop  ('os', 6, 0)
+14e3 9b               fwait  
+14e4 26ff36060a       push word ptr es:[0A06h]  
+14e9 26ff36040a       push word ptr es:[0A04h]  
+14ee 9affff0000       call far 0FFFFh,0  ('int', 4, 3936)
+14f3 83c416           add sp,16h  
+14f6 e97a02           jmp 1773h  
+14f9 1e               push ds  
+14fa 686500           push 65h  
+14fd 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 474)
+1502 83c404           add sp,4  
+1505 b80000           mov ax,0  ('int', 9, 2564)
+1508 8ec0             mov es,ax  
+150a 26c41e040a       les bx,es:[0A04h]  
+150f 2683bf0c0100     cmp word ptr es:[bx+10Ch],0  
+1515 7420             je short 1537h  
+1517 1e               push ds  
+1518 687b00           push 7Bh  
+151b 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 474)
+1520 83c404           add sp,4  
+1523 b80000           mov ax,0  ('int', 9, 2564)
+1526 8ec0             mov es,ax  
+1528 26c41e040a       les bx,es:[0A04h]  
+152d 26c7870c010000   mov word ptr es:[bx+10Ch],0  
+1534 e93c02           jmp 1773h  
+1537 1e               push ds  
+1538 682500           push 25h  
+153b 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 474)
+1540 83c404           add sp,4  
+1543 b80000           mov ax,0  ('int', 9, 2564)
+1546 8ec0             mov es,ax  
+1548 26c41e040a       les bx,es:[0A04h]  
+154d 9b               fwait  ('os', 4, 0)
+154e 26dd87a700       fld st,qword ptr es:[bx+0A7h]  
+1553 9b               fwait  ('os', 5, 0)
+1554 d8069b00         fadd st,dword ptr [9Bh]  
+1558 b80000           mov ax,0  ('int', 9, 2564)
+155b 8ec0             mov es,ax  
+155d 26c41e040a       les bx,es:[0A04h]  
+1562 9b               fwait  ('os', 4, 0)
+1563 26dd9fa700       fstp qword ptr es:[bx+0A7h],st  
+1568 b80000           mov ax,0  ('int', 9, 2564)
+156b 8ec0             mov es,ax  
+156d 90               nop  ('os', 6, 0)
+156e 9b               fwait  
+156f 26c41e040a       les bx,es:[0A04h]  
+1574 9b               fwait  ('os', 5, 0)
+1575 d9069f00         fld st,dword ptr [9Fh]  
+1579 9b               fwait  ('os', 4, 0)
+157a 26dd5f5f         fstp qword ptr es:[bx+5Fh],st  
+157e b80000           mov ax,0  ('int', 9, 2564)
+1581 8ec0             mov es,ax  
+1583 90               nop  ('os', 6, 0)
+1584 9b               fwait  
+1585 26c41e040a       les bx,es:[0A04h]  
+158a 9b               fwait  ('os', 4, 0)
+158b 26dd4767         fld st,qword ptr es:[bx+67h]  
+158f 9b               fwait  ('os', 5, 0)
+1590 dc0ea300         fmul st,qword ptr [0A3h]  
+1594 b80000           mov ax,0  ('int', 9, 2564)
+1597 8ec0             mov es,ax  
+1599 26c41e040a       les bx,es:[0A04h]  
+159e 9b               fwait  ('os', 4, 0)
+159f 26dd5f67         fstp qword ptr es:[bx+67h],st  
+15a3 b80000           mov ax,0  ('int', 9, 2564)
+15a6 8ec0             mov es,ax  
+15a8 90               nop  ('os', 6, 0)
+15a9 9b               fwait  
+15aa 26c41e040a       les bx,es:[0A04h]  
+15af 26c78702010200   mov word ptr es:[bx+102h],2  
+15b6 e9ba01           jmp 1773h  
+15b9 1e               push ds  
+15ba 68ab00           push 0ABh  
+15bd 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 474)
+15c2 83c404           add sp,4  
+15c5 b80000           mov ax,0  ('int', 9, 2564)
+15c8 8ec0             mov es,ax  
+15ca 26c41e040a       les bx,es:[0A04h]  
+15cf 9b               fwait  ('os', 4, 0)
+15d0 26dd4767         fld st,qword ptr es:[bx+67h]  
+15d4 9b               fwait  ('os', 5, 0)
+15d5 dc0ecf00         fmul st,qword ptr [0CFh]  
+15d9 b80000           mov ax,0  ('int', 9, 2564)
+15dc 8ec0             mov es,ax  
+15de 26c41e040a       les bx,es:[0A04h]  
+15e3 9b               fwait  ('os', 4, 0)
+15e4 26dd5767         fst qword ptr es:[bx+67h],st  
+15e8 b80000           mov ax,0  ('int', 9, 2564)
+15eb 8ec0             mov es,ax  
+15ed 90               nop  ('os', 6, 0)
+15ee 9b               fwait  
+15ef 26c41e040a       les bx,es:[0A04h]  
+15f4 9b               fwait  ('os', 4, 0)
+15f5 26dc476f         fadd st,qword ptr es:[bx+6Fh]  
+15f9 b80000           mov ax,0  ('int', 9, 2564)
+15fc 8ec0             mov es,ax  
+15fe 26c41e040a       les bx,es:[0A04h]  
+1603 9b               fwait  ('os', 4, 0)
+1604 26dd5f5f         fstp qword ptr es:[bx+5Fh],st  
+1608 b80000           mov ax,0  ('int', 9, 2564)
+160b 8ec0             mov es,ax  
+160d 90               nop  ('os', 6, 0)
+160e 9b               fwait  
+160f 26c41e040a       les bx,es:[0A04h]  
+1614 9b               fwait  ('os', 4, 0)
+1615 26dd879700       fld st,qword ptr es:[bx+97h]  
+161a 9b               fwait  ('os', 5, 0)
+161b d806d700         fadd st,dword ptr [0D7h]  
+161f b80000           mov ax,0  ('int', 9, 2564)
+1622 8ec0             mov es,ax  
+1624 26c41e040a       les bx,es:[0A04h]  
+1629 9b               fwait  ('os', 4, 0)
+162a 26dd9f9700       fstp qword ptr es:[bx+97h],st  
+162f b80000           mov ax,0  ('int', 9, 2564)
+1632 8ec0             mov es,ax  
+1634 90               nop  ('os', 6, 0)
+1635 9b               fwait  
+1636 26c41e040a       les bx,es:[0A04h]  
+163b 9b               fwait  ('os', 4, 0)
+163c 26dd4747         fld st,qword ptr es:[bx+47h]  
+1640 9b               fwait  ('os', 5, 0)
+1641 d806db00         fadd st,dword ptr [0DBh]  
+1645 b80000           mov ax,0  ('int', 9, 2564)
+1648 8ec0             mov es,ax  
+164a 26c41e040a       les bx,es:[0A04h]  
+164f 9b               fwait  ('os', 4, 0)
+1650 26dd5f47         fstp qword ptr es:[bx+47h],st  
+1654 b80000           mov ax,0  ('int', 9, 2564)
+1657 8ec0             mov es,ax  
+1659 90               nop  ('os', 6, 0)
+165a 9b               fwait  
+165b 26c41e040a       les bx,es:[0A04h]  
+1660 9b               fwait  ('os', 4, 0)
+1661 26dd879f00       fld st,qword ptr es:[bx+9Fh]  
+1666 9b               fwait  ('os', 5, 0)
+1667 d806db00         fadd st,dword ptr [0DBh]  
+166b b80000           mov ax,0  ('int', 9, 2564)
+166e 8ec0             mov es,ax  
+1670 26c41e040a       les bx,es:[0A04h]  
+1675 9b               fwait  ('os', 4, 0)
+1676 26dd9f9f00       fstp qword ptr es:[bx+9Fh],st  
+167b b80000           mov ax,0  ('int', 9, 2564)
+167e 8ec0             mov es,ax  
+1680 90               nop  ('os', 6, 0)
+1681 9b               fwait  
+1682 26c41e040a       les bx,es:[0A04h]  
+1687 9b               fwait  ('os', 4, 0)
+1688 26dd878f00       fld st,qword ptr es:[bx+8Fh]  
+168d 9b               fwait  ('os', 5, 0)
+168e d806db00         fadd st,dword ptr [0DBh]  
+1692 b80000           mov ax,0  ('int', 9, 2564)
+1695 8ec0             mov es,ax  
+1697 26c41e040a       les bx,es:[0A04h]  
+169c 9b               fwait  ('os', 4, 0)
+169d 26dd9f8f00       fstp qword ptr es:[bx+8Fh],st  
+16a2 b80000           mov ax,0  ('int', 9, 2564)
+16a5 8ec0             mov es,ax  
+16a7 90               nop  ('os', 6, 0)
+16a8 9b               fwait  
+16a9 26c41e040a       les bx,es:[0A04h]  
+16ae 9b               fwait  ('os', 4, 0)
+16af 26dd87a700       fld st,qword ptr es:[bx+0A7h]  
+16b4 9b               fwait  ('os', 5, 0)
+16b5 d81edb00         fcomp st,dword ptr [0DBh]  
+16b9 9b               fwait  ('os', 5, 0)
+16ba dd7efe           fnstsw [bp-2]  
+16bd 90               nop  ('os', 6, 0)
+16be 9b               fwait  
+16bf 8b46fe           mov ax,[bp-2]  
+16c2 9e               sahf  
+16c3 7607             jbe short 16CCh  
+16c5 9b               fwait  ('os', 5, 0)
+16c6 d906db00         fld st,dword ptr [0DBh]  
+16ca eb10             jmp short 16DCh  
+16cc b80000           mov ax,0  ('int', 9, 2564)
+16cf 8ec0             mov es,ax  
+16d1 26c41e040a       les bx,es:[0A04h]  
+16d6 9b               fwait  ('os', 4, 0)
+16d7 26dd87a700       fld st,qword ptr es:[bx+0A7h]  
+16dc b80000           mov ax,0  ('int', 9, 2564)
+16df 8ec0             mov es,ax  
+16e1 26c41e040a       les bx,es:[0A04h]  
+16e6 9b               fwait  ('os', 4, 0)
+16e7 26dd9fa700       fstp qword ptr es:[bx+0A7h],st  
+16ec e98400           jmp 1773h  
+16ef b80000           mov ax,0  ('int', 9, 2564)
+16f2 8ec0             mov es,ax  
+16f4 26c41e040a       les bx,es:[0A04h]  
+16f9 9b               fwait  ('os', 4, 0)
+16fa 26dd87d700       fld st,qword ptr es:[bx+0D7h]  
+16ff 83ec08           sub sp,8  
+1702 9b               fwait  ('os', 5, 0)
+1703 dd5ef2           fstp qword ptr [bp-0Eh],st  
+1706 1e               push ds  
+1707 68df00           push 0DFh  
+170a 680000           push 0  ('int', 9, 1490)
+170d 68d205           push 5D2h  
+1710 90               nop  ('os', 6, 0)
+1711 9b               fwait  
+1712 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 560)
+1717 83c410           add sp,10h  
+171a 680000           push 0  ('int', 9, 1490)
+171d 68d205           push 5D2h  
+1720 1e               push ds  
+1721 681001           push 110h  
+1724 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 474)
+1729 83c408           add sp,8  
+172c b80000           mov ax,0  ('int', 9, 2564)
+172f 8ec0             mov es,ax  
+1731 26c41e040a       les bx,es:[0A04h]  
+1736 9b               fwait  ('os', 4, 0)
+1737 26dd87d700       fld st,qword ptr es:[bx+0D7h]  
+173c b80000           mov ax,0  ('int', 9, 2564)
+173f 8ec0             mov es,ax  
+1741 26c41e040a       les bx,es:[0A04h]  
+1746 9b               fwait  ('os', 4, 0)
+1747 26dc87af00       fadd st,qword ptr es:[bx+0AFh]  
+174c b80000           mov ax,0  ('int', 9, 2564)
+174f 8ec0             mov es,ax  
+1751 26c41e040a       les bx,es:[0A04h]  
+1756 9b               fwait  ('os', 4, 0)
+1757 26dd9faf00       fstp qword ptr es:[bx+0AFh],st  
+175c b80000           mov ax,0  ('int', 9, 2564)
+175f 8ec0             mov es,ax  
+1761 90               nop  ('os', 6, 0)
+1762 9b               fwait  
+1763 26c41e040a       les bx,es:[0A04h]  
+1768 9b               fwait  ('os', 5, 0)
+1769 d9ee             fldz  
+176b 9b               fwait  ('os', 4, 0)
+176c 26dd9fd700       fstp qword ptr es:[bx+0D7h],st  
+1771 90               nop  ('os', 6, 0)
+1772 9b               fwait  
+1773 b80000           mov ax,0  ('int', 9, 2564)
+1776 8ec0             mov es,ax  
+1778 26c41e040a       les bx,es:[0A04h]  
+177d 26c78706010000   mov word ptr es:[bx+106h],0  
+1784 56               push si  
+1785 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 463)
+178a 59               pop cx  
+178b 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 113)
+1790 b80000           mov ax,0  ('int', 9, 2564)
+1793 8ec0             mov es,ax  
+1795 268106040a9001   add word ptr es:[0A04h],190h  
+179c 46               inc si  
+179d b8ffff           mov ax,0FFFFh  ('imp', 'MAJORBBS', 437)
+17a0 8ec0             mov es,ax  
+17a2 2639360000       cmp es:[0],si  ('imp', 'MAJORBBS', 437)
+17a7 7e03             jle short 17ACh  
+17a9 e907fc           jmp 13B3h  
+17ac 68ffff           push 0FFFFh  ('int', 6, 4839)
+17af 688713           push 1387h  
+17b2 6a01             push 1  
+17b4 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 516)
+17b9 83c406           add sp,6  
+17bc 1f               pop ds  
+17bd 5e               pop si  
+17be c9               leave  
+17bf cb               ret far  
+17c0 7d14             jge short 17D6h  
+17c2 ef               out dx,ax  
+17c3 16               push ss  
+17c4 f9               stc  
+17c5 1473             adc al,73h  
+17c7 17               pop ss  
+17c8 b91573           mov cx,7315h  
+17cb 17               pop ss  
+17cc 1814             sbb [si],dl  
+17ce 1e               push ds  
+17cf b8ffff           mov ax,0FFFFh  ('int', 15, 0)
+17d2 8ed8             mov ds,ax  
+17d4 c606000036       mov byte ptr [0],36h  
+17d9 c606010041       mov byte ptr [1],41h  
+17de c606020032       mov byte ptr [2],32h  
+17e3 c606030034       mov byte ptr [3],34h  
+17e8 c606040033       mov byte ptr [4],33h  
+17ed c606050046       mov byte ptr [5],46h  
+17f2 c606060044       mov byte ptr [6],44h  
+17f7 c606070031       mov byte ptr [7],31h  
+17fc c606080039       mov byte ptr [8],39h  
+1801 c606090045       mov byte ptr [9],45h  
+1806 c6060a0042       mov byte ptr [0Ah],42h  
+180b c6060b0035       mov byte ptr [0Bh],35h  
+1810 c6060c0038       mov byte ptr [0Ch],38h  
+1815 c6060d0043       mov byte ptr [0Dh],43h  
+181a c6060e0030       mov byte ptr [0Eh],30h  
+181f c6060f0037       mov byte ptr [0Fh],37h  
+1824 68ffff           push 0FFFFh  ('imp', 'GALGSBL', 72)
+1827 680000           push 0  ('imp', 'GALGSBL', 72)
+182a 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 77)
+182f 83c404           add sp,4  
+1832 52               push dx  
+1833 50               push ax  
+1834 9affff0000       call far 0FFFFh,0  ('int', 6, 6206)
+1839 83c404           add sp,4  
+183c 1f               pop ds  
+183d cb               ret far  
+183e c8040000         enter 4,0  
+1842 1e               push ds  
+1843 b8ffff           mov ax,0FFFFh  ('int', 15, 0)
+1846 8ed8             mov ds,ax  
+1848 8c5efe           mov [bp-2],ds  
+184b c746fc1000       mov word ptr [bp-4],10h  
+1850 8b5608           mov dx,[bp+8]  
+1853 8b4606           mov ax,[bp+6]  
+1856 b11c             mov cl,1Ch  
+1858 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 660)
+185d 250f00           and ax,0Fh  
+1860 8bd8             mov bx,ax  
+1862 8a870000         mov al,[bx]  
+1866 c45efc           les bx,[bp-4]  
+1869 268807           mov es:[bx],al  
+186c 8b5608           mov dx,[bp+8]  
+186f 8b4606           mov ax,[bp+6]  
+1872 b118             mov cl,18h  
+1874 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 660)
+1879 250f00           and ax,0Fh  
+187c 8bd8             mov bx,ax  
+187e 8a870000         mov al,[bx]  
+1882 c45efc           les bx,[bp-4]  
+1885 26884701         mov es:[bx+1],al  
+1889 8b5608           mov dx,[bp+8]  
+188c 8b4606           mov ax,[bp+6]  
+188f b114             mov cl,14h  
+1891 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 660)
+1896 250f00           and ax,0Fh  
+1899 8bd8             mov bx,ax  
+189b 8a870000         mov al,[bx]  
+189f c45efc           les bx,[bp-4]  
+18a2 26884702         mov es:[bx+2],al  
+18a6 8b4608           mov ax,[bp+8]  
+18a9 99               cwd  
+18aa 250f00           and ax,0Fh  
+18ad 8bd8             mov bx,ax  
+18af 8a870000         mov al,[bx]  
+18b3 c45efc           les bx,[bp-4]  
+18b6 26884703         mov es:[bx+3],al  
+18ba 8b5608           mov dx,[bp+8]  
+18bd 8b4606           mov ax,[bp+6]  
+18c0 b10c             mov cl,0Ch  
+18c2 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 660)
+18c7 250f00           and ax,0Fh  
+18ca 8bd8             mov bx,ax  
+18cc 8a870000         mov al,[bx]  
+18d0 c45efc           les bx,[bp-4]  
+18d3 26884704         mov es:[bx+4],al  
+18d7 8b5608           mov dx,[bp+8]  
+18da 8b4606           mov ax,[bp+6]  
+18dd b108             mov cl,8  
+18df 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 660)
+18e4 250f00           and ax,0Fh  
+18e7 8bd8             mov bx,ax  
+18e9 8a870000         mov al,[bx]  
+18ed c45efc           les bx,[bp-4]  
+18f0 26884705         mov es:[bx+5],al  
+18f4 8b5608           mov dx,[bp+8]  
+18f7 8b4606           mov ax,[bp+6]  
+18fa b104             mov cl,4  
+18fc 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 660)
+1901 250f00           and ax,0Fh  
+1904 8bd8             mov bx,ax  
+1906 8a870000         mov al,[bx]  
+190a c45efc           les bx,[bp-4]  
+190d 26884706         mov es:[bx+6],al  
+1911 8b5608           mov dx,[bp+8]  
+1914 8b4606           mov ax,[bp+6]  
+1917 b102             mov cl,2  
+1919 9affff0000       call far 0FFFFh,0  ('imp', 'MAJORBBS', 660)
+191e 250f00           and ax,0Fh  
+1921 8bd8             mov bx,ax  
+1923 8a870000         mov al,[bx]  
+1927 c45efc           les bx,[bp-4]  
+192a 26884707         mov es:[bx+7],al  
+192e 8b56fe           mov dx,[bp-2]  
+1931 8b46fc           mov ax,[bp-4]  
+1934 1f               pop ds  
+1935 c9               leave  
+1936 cb               ret far  

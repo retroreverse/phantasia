@@ -1,0 +1,270 @@
+{
+ "symbols": {
+  "_prf": {
+   "module": "MAJORBBS",
+   "ordinal": 474
+  },
+  "_spr": {
+   "module": "MAJORBBS",
+   "ordinal": 559
+  },
+  "_sprintf": {
+   "module": "MAJORBBS",
+   "ordinal": 560
+  },
+  "_strcat": {
+   "module": "MAJORBBS",
+   "ordinal": 571
+  },
+  "_strchr": {
+   "module": "MAJORBBS",
+   "ordinal": 572
+  },
+  "_strcpy": {
+   "module": "MAJORBBS",
+   "ordinal": 574
+  },
+  "_usrnum": {
+   "module": "MAJORBBS",
+   "ordinal": 628
+  },
+  "_nterms": {
+   "module": "MAJORBBS",
+   "ordinal": 437
+  },
+  "_rtkick": {
+   "module": "MAJORBBS",
+   "ordinal": 516
+  },
+  "_outprf": {
+   "module": "MAJORBBS",
+   "ordinal": 463
+  },
+  "_clrprf": {
+   "module": "MAJORBBS",
+   "ordinal": 113
+  },
+  "_atol": {
+   "module": "MAJORBBS",
+   "ordinal": 77
+  },
+  "__ctype": {
+   "module": "MAJORBBS",
+   "ordinal": 11
+  },
+  "_bturno": {
+   "module": "GALGSBL",
+   "ordinal": 72
+  },
+  "_ew_buffer": {
+   "segment": 9,
+   "offset": 1490
+  },
+  "_ew_no_mana": {
+   "segment": 9,
+   "offset": 1371
+  },
+  "_ew_current_player": {
+   "segment": 9,
+   "offset": 2576
+  },
+  "_ew_sessions": {
+   "segment": 9,
+   "offset": 2556
+  },
+  "_ew_current_session": {
+   "segment": 9,
+   "offset": 2552
+  },
+  "_ew_scan_player": {
+   "segment": 9,
+   "offset": 2564
+  },
+  "_ew_players": {
+   "segment": 9,
+   "offset": 2568
+  },
+  "_ew_s12_0000": {
+   "segment": 12,
+   "offset": 0
+  },
+  "_ew_s15_0000": {
+   "segment": 15,
+   "offset": 0
+  },
+  "_floor": {
+   "segment": 1,
+   "offset": 2966
+  },
+  "_sqrt": {
+   "segment": 1,
+   "offset": 2893
+  },
+  "_ewe_seg4_022d": {
+   "segment": 4,
+   "offset": 557
+  },
+  "_ewe_seg4_097b": {
+   "segment": 4,
+   "offset": 2427
+  },
+  "_ewe_seg4_0f60": {
+   "segment": 4,
+   "offset": 3936
+  },
+  "_ewe_seg4_3a69": {
+   "segment": 4,
+   "offset": 14953
+  },
+  "_ewe_seg5_1202": {
+   "segment": 5,
+   "offset": 4610
+  },
+  "_ewe_seg5_125a": {
+   "segment": 5,
+   "offset": 4698
+  },
+  "_ewe_seg5_14cd": {
+   "segment": 5,
+   "offset": 5325
+  },
+  "_ewe_seg6_0000": {
+   "segment": 6,
+   "offset": 0
+  },
+  "_ewe_seg6_0059": {
+   "segment": 6,
+   "offset": 89
+  },
+  "_ewe_seg6_019e": {
+   "segment": 6,
+   "offset": 414
+  },
+  "_ewe_seg6_02e3": {
+   "segment": 6,
+   "offset": 739
+  },
+  "_ewe_seg6_040b": {
+   "segment": 6,
+   "offset": 1035
+  },
+  "_ewe_seg6_0413": {
+   "segment": 6,
+   "offset": 1043
+  },
+  "_ewe_seg6_0608": {
+   "segment": 6,
+   "offset": 1544
+  },
+  "_ewe_seg6_0753": {
+   "segment": 6,
+   "offset": 1875
+  },
+  "_ewe_seg6_07d1": {
+   "segment": 6,
+   "offset": 2001
+  },
+  "_ewe_seg6_114b": {
+   "segment": 6,
+   "offset": 4427
+  },
+  "_ewe_seg6_11a3": {
+   "segment": 6,
+   "offset": 4515
+  },
+  "_ewe_seg6_1228": {
+   "segment": 6,
+   "offset": 4648
+  },
+  "_ewe_seg6_12e7": {
+   "segment": 6,
+   "offset": 4839
+  },
+  "_ewe_seg6_130f": {
+   "segment": 6,
+   "offset": 4879
+  },
+  "_ewe_seg6_1387": {
+   "segment": 6,
+   "offset": 4999
+  },
+  "_ewe_seg6_17ce": {
+   "segment": 6,
+   "offset": 6094
+  },
+  "_ewe_seg6_183e": {
+   "segment": 6,
+   "offset": 6206
+  }
+ },
+ "functions": [
+  {
+   "symbol": "_ewe_seg6_0000",
+   "size": 89
+  },
+  {
+   "symbol": "_ewe_seg6_0059",
+   "size": 325
+  },
+  {
+   "symbol": "_ewe_seg6_019e",
+   "size": 325
+  },
+  {
+   "symbol": "_ewe_seg6_02e3",
+   "size": 296
+  },
+  {
+   "symbol": "_ewe_seg6_040b",
+   "size": 8
+  },
+  {
+   "symbol": "_ewe_seg6_0413",
+   "size": 501
+  },
+  {
+   "symbol": "_ewe_seg6_0608",
+   "size": 331
+  },
+  {
+   "symbol": "_ewe_seg6_0753",
+   "size": 126
+  },
+  {
+   "symbol": "_ewe_seg6_07d1",
+   "size": 2426
+  },
+  {
+   "symbol": "_ewe_seg6_114b",
+   "size": 88
+  },
+  {
+   "symbol": "_ewe_seg6_11a3",
+   "size": 133
+  },
+  {
+   "symbol": "_ewe_seg6_1228",
+   "size": 191
+  },
+  {
+   "symbol": "_ewe_seg6_12e7",
+   "size": 40
+  },
+  {
+   "symbol": "_ewe_seg6_130f",
+   "size": 120
+  },
+  {
+   "symbol": "_ewe_seg6_1387",
+   "size": 1095
+  },
+  {
+   "symbol": "_ewe_seg6_17ce",
+   "size": 112
+  },
+  {
+   "symbol": "_ewe_seg6_183e",
+   "size": 249
+  }
+ ]
+}

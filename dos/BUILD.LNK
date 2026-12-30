@@ -1,0 +1,14 @@
+p:\c0phdll p:\fpdmy +
+E2 +
+E3 +
+D09 +
+E4 +
+E5 +
+E6A +
+E6B +
+E6C +
+E6D
+EWEPNT.DLL
+EWEPNT.MAP /m
+p:\phapi b:\lib\mathh GALIMP GSBLIMP /Twd /s /n
+EWEPNT.DEF

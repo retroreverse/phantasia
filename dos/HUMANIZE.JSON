@@ -1,0 +1,20 @@
+{
+  "data_names_before": 42,
+  "data_uses_before": 768,
+  "data_names_after": 0,
+  "data_uses_after": 0,
+  "functions": 112,
+  "annotated_members": 566,
+  "pruned_typedefs": 755,
+  "token_sha256": {
+    "E2.C": "270742fea8b94a2d9f2493d09893b31fce5a1e4071ac9640a8dedb8c4bc46f0c",
+    "E3.C": "c0e87da3c495b91bb591a260bf587221a3ca2b1aafc13981d2a9e0e155cea4a9",
+    "D09.C": "4ceeef94600293ef921862127cfe5216ea57ac6ba426a167c0ba41aae9adf255",
+    "E4.C": "f823110553355e7473127a0cb9af650ee88ca8675184e0c6e5f1db5a54e40e5d",
+    "E5.C": "0a32d9c0bbdd804cd87dd52765513a554a7bddd35eed41a9eac4bd030b2a04f1",
+    "E6A.C": "423aaebbd750351461798dc5264160f200e98abf02a3f78c09f68ec4dbcf938d",
+    "E6B.C": "dc793c1df2b623d5be74656b4c7abfaa7cc4a63b3f70e540571f01f5dc731c45",
+    "E6C.C": "db5bcbb733ba4b154cca71f5cc26301440992751e2fa293f6029a63b0ca806fa",
+    "E6D.C": "8ddd5d898162b74b06d4a891113f0ab3ae7c1ada4e089a1a1043b0914e7ef76e"
+  }
+}
