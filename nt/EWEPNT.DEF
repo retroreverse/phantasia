@@ -1,0 +1,3 @@
+LIBRARY EWEPNT
+EXPORTS
+    _init__ewepntmod=_phantasia_init @1

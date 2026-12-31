@@ -6,35 +6,37 @@ Unified MajorBBS / Worldgroup source repository (DOS + NT + support utilities).
 
 | Field | Value |
 |---|---|
-| **Module / Game** | Phantasia |
+| **Module / Game** | Phantasia! |
 | **DLL / Binary ID(s)** | `EWEPNT.DLL` |
-| **Version(s)** | MBBS 6.x |
+| **Version(s)** | v0.3 Beta (1995-06-28, MBBS 6.x / WG 3.x NT port) |
 | **DOS Platform** | Yes (BC++ 3.0 NE16) |
-| **NT Platform** | No |
-| **DOS Byte-Exact** | Whole-DLL Exact (`cmp -s` exit 0) |
-| **NT Byte-Exact** | N/A |
+| **NT Platform** | Yes (BC++ 5.0 PE32 port) |
+| **DOS Byte-Exact** | Whole-DLL Exact (`cmp -s` exit 0, 128,160 bytes) |
+| **NT Byte-Exact** | N/A (Clean NT Port, 69,632 bytes) |
 | **Humanization** | Full (Paladine-polished) |
-| **Source Unification** | DOS whole-DLL Paladine-humanized byte-exact (`dos/`, `EWEPNT.DLL`) |
+| **Source Unification** | DOS whole-DLL byte-exact (`dos/`) + Worldgroup 3.x NT port (`nt/`) |
 | **Support Utilities** | None |
 
 ## Build & Verification
 
 ```bash
-python3 build.py                 # build & verify all targets (DOS, NT, utils)
-python3 build.py --target dos    # DOS only (or BUILD_TARGET=dos)
-python3 build.py --target nt     # NT only  (or BUILD_TARGET=nt)
-python3 build.py --target utils  # support utilities only
+RETRO_WORKSPACE=/path/to/workspace python3 build.py                 # build & verify all targets (DOS + NT)
+RETRO_WORKSPACE=/path/to/workspace python3 build.py --target dos    # DOS only (or BUILD_TARGET=dos)
+RETRO_WORKSPACE=/path/to/workspace python3 build.py --target nt     # NT only  (or BUILD_TARGET=nt)
 ```
 
-Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `utils/`, or `docs/`.
+- **DOS:** Builds `dos/EWEPNT.DLL` (128,160 bytes, SHA-256 `aed479d16f8b2058ba7dc1498c72b5bf19f3cd07f094a4e2b3badb74c7c6735f`) using Borland C++ 3.0 / TLINK 5.0 and verifies `cmp -s` exit 0 against the original binary.
+- **NT:** Builds `nt/out/EWEPNT.DLL` (69,632 bytes, exporting `_init__ewepntmod`) using Borland C++ 5.0 (`BCC32` + `TLINK32`) and Worldgroup 3.x NT SDK headers/libraries. Native Windows build script provided in `nt/BUILD.BAT`.
+
+See `RELEASE_NOTES.md` for full Worldgroup 3.x NT porting notes, asset manifest, and installation instructions.
 
 ## Known Original Bugs & DOS/NT Notes
 
-> Preserved verbatim to maintain byte-exactness (`cmp -s` exit 0) against the original binary.
+> Preserved verbatim in `dos/` to maintain byte-exactness (`cmp -s` exit 0) against the original binary.
 
 - **Documented match-only forms, quirks & divergences (from original handoff/recovery docs):**
   - *Build:*
-    - Source audit: zero data/string/label placeholders and old function names; 112 descriptions,
+    - Source audit: zero data/string/label placeholders and old function names; 112 descriptions.
     - Regression suite: 13 tests pass.
 
 ## Preservation & Rights Disclaimer

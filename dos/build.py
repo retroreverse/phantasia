@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import dos
 
-if '--no-prepare' not in sys.argv:
+if '--no-prepare' not in sys.argv and (HERE.parent / 'shards.candidates.json').exists():
     subprocess.run([sys.executable, str(HERE / 'prepare.py')], check=True)
 for stale in list(HERE.glob('*.OBJ')) + list(HERE.glob('*.LOG')) + [HERE / n for n in ('LINK.RC', 'EWEPNT.DLL', 'EWEPNT.MAP', 'GALIMP.LIB', 'GSBLIMP.LIB', 'EWELIB.LIB')]:
     if stale.name != 'GENERATE.LOG': stale.unlink(missing_ok=True)
@@ -37,5 +37,19 @@ print(f'dosbox exit {rc}; TLINK exit {code}; linker errors {len(errors)}; unreso
 for l in lines[:40]: print('   ', l)
 ok = rc == 0 and code == '0' and not errors and not bad and (HERE / 'EWEPNT.DLL').exists()
 if ok:
-    ok = subprocess.run([sys.executable, str(HERE / 'verify.py')]).returncode == 0
+    import hashlib, prepare
+    built = HERE / 'EWEPNT.DLL'
+    digest = hashlib.sha256(built.read_bytes()).hexdigest()
+    if digest != prepare.SHA:
+        print(f'FAIL: SHA-256 mismatch: got {digest}, expected {prepare.SHA}', file=sys.stderr)
+        ok = False
+    elif prepare.DLL.exists():
+        cmp_rc = subprocess.run(['cmp', '-s', str(built), str(prepare.DLL)]).returncode
+        if cmp_rc != 0:
+            print(f'FAIL: cmp -s exit {cmp_rc}', file=sys.stderr)
+            ok = False
+        else:
+            print(f'Whole DLL: {built.stat().st_size} bytes; cmp -s exit 0; SHA-256 {digest}')
+    else:
+        print(f'Whole DLL: {built.stat().st_size} bytes; SHA-256 {digest} (matches recorded reference)')
 sys.exit(0 if ok else 1)
