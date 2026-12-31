@@ -556,16 +556,16 @@ int far _loadds phantasia_input(void)
         } while (!(*(endcnc__p01a *)endcnc)());
         break;
     case 11:
-        *(unsigned char *)((char *)current_player + 0xf3) =
+        *(unsigned char *)((char *)current_player + 243) =
             (unsigned char)((*(atol__p01a *)atol)(margv[0]) - 1);
         if ((*(hasmkey__p01a *)hasmkey)(2)) {
-            if (check_menu_range(1, 7, *(unsigned char *)((char *)current_player + 0xf3) + 1)) {
+            if (check_menu_range(1, 7, *(unsigned char *)((char *)current_player + 243) + 1)) {
                 show_menu(14);
                 roll_character();
             } else
                 show_race_menu();
         } else {
-            if (check_menu_range(1, 6, *(unsigned char *)((char *)current_player + 0xf3) + 1)) {
+            if (check_menu_range(1, 6, *(unsigned char *)((char *)current_player + 243) + 1)) {
                 show_menu(14);
                 roll_character();
             } else
@@ -628,34 +628,34 @@ int far _loadds phantasia_input(void)
             (*(prf__p01a *)prf)("\033[K");
         }
         (*(prf__p01a *)prf)("\033[%d;%dH", 6, 1);
-        if (*(int *)((char *)current_player + 0x100) != 19) {
-            (*(int *)((char *)current_player + 0x100))++;
+        if (*(int *)((char *)current_player + 256) != 19) {
+            (*(int *)((char *)current_player + 256))++;
             dispatch_command();
-            if (*(double *)((char *)current_player + 0x5f) > 0.0) {
+            if (*(double *)((char *)current_player + 95) > 0.0) {
                 (*(update_character__p01a *)update_character)();
                 if (*(int *)((char *)current_player + 0x122) &&
                     !*(int *)((char *)current_player + 0xf8) &&
-                    *(int *)((char *)current_player + 0xf4) != 1) {
+                    *(int *)((char *)current_player + 244) != 1) {
                     (*(ew_display_response__p01a *)print_game_message)("You're not allowed in the Lord's Chamber without a crown.");
                     (*(move_current_player__p01a *)move_current_player)(0.0, 0.0, 2);
                     (*(show_surroundings__p01a *)show_surroundings)();
                 }
-                if (*(int *)((char *)current_player + 0x102) != 3) {
-                    if ((temp = (*(fabs__p01a *)fabs)(*(double *)((char *)current_player + 0xc7))) ==
+                if (*(int *)((char *)current_player + 258) != 3) {
+                    if ((temp = (*(fabs__p01a *)fabs)(*(double *)((char *)current_player + 199))) ==
                         (*(fabs__p01a *)fabs)(*(double *)((char *)current_player + 0xcf)) &&
-                        !*(int *)((char *)current_player + 0x122)) {
+                        !*(int *)((char *)current_player + 290)) {
                         temp = (*(sqrt__p01a *)sqrt)(temp / 100.0);
                         if ((*(floor__p01a *)floor)(temp) == temp)
                             (*(enter_trading_post__p01a *)enter_trading_post)();
                     }
                 }
-                if (*(int *)((char *)current_player + 0x102) == 3) {
-                    if (*(double *)((char *)current_player + 0x97) > 3.0)
-                        *(double *)((char *)current_player + 0x97) -= 3.0;
+                if (*(int *)((char *)current_player + 258) == 3) {
+                    if (*(double *)((char *)current_player + 151) > 3.0)
+                        *(double *)((char *)current_player + 151) -= 3.0;
                     else
                         (*(change_play_state__p01a *)change_play_state)(2);
                 }
-                if (*(int *)((char *)current_player + 0x122))
+                if (*(int *)((char *)current_player + 290))
                     (*(claim_throne__p01a *)claim_throne)();
             }
         } else {
@@ -786,18 +786,18 @@ void far _loadds show_race_menu(void)
 void far _loadds roll_character(void)
 {
     p01a_RaceTemplate *template = race_templates +
-        *(unsigned char *)((char *)current_player + 0xf3);
-    PART01_STAT(0x77) = (*(floor__p01a *)floor)(template->stat[0].base + template->stat[0].range * (*(game_random__p01a *)game_random)());
-    PART01_STAT(0x47) = (*(floor__p01a *)floor)(template->stat[1].base + template->stat[1].range * (*(game_random__p01a *)game_random)());
-    PART01_STAT(0x97) = (*(floor__p01a *)floor)(template->stat[2].base + template->stat[2].range * (*(game_random__p01a *)game_random)());
-    PART01_STAT(0x67) = PART01_STAT(0x5f) = (*(floor__p01a *)floor)(template->stat[3].base + template->stat[3].range * (*(game_random__p01a *)game_random)());
-    PART01_STAT(0x9f) = (*(floor__p01a *)floor)(template->stat[4].base + template->stat[4].range * (*(game_random__p01a *)game_random)());
-    PART01_STAT(0x8f) = (*(floor__p01a *)floor)(template->stat[5].base + template->stat[5].range * (*(game_random__p01a *)game_random)());
-    if (*(unsigned char *)((char *)current_player + 0xf3) == 4)
-        PART01_STAT(0x37) = (*(floor__p01a *)floor)(600.0 + 200.0 * (*(game_random__p01a *)game_random)());
-    (*(sprintf__p01a *)sprintf)(message_buffer, "Strength    :  %2.0f  Quickness:  %2.0f  Mana       :  %2.0f", PART01_STAT(0x47), PART01_STAT(0x77), PART01_STAT(0x97));
+        *(unsigned char *)((char *)current_player + 243);
+    PART01_STAT(119) = (*(floor__p01a *)floor)(template->stat[0].base + template->stat[0].range * (*(game_random__p01a *)game_random)());
+    PART01_STAT(71) = (*(floor__p01a *)floor)(template->stat[1].base + template->stat[1].range * (*(game_random__p01a *)game_random)());
+    PART01_STAT(151) = (*(floor__p01a *)floor)(template->stat[2].base + template->stat[2].range * (*(game_random__p01a *)game_random)());
+    PART01_STAT(103) = PART01_STAT(95) = (*(floor__p01a *)floor)(template->stat[3].base + template->stat[3].range * (*(game_random__p01a *)game_random)());
+    PART01_STAT(159) = (*(floor__p01a *)floor)(template->stat[4].base + template->stat[4].range * (*(game_random__p01a *)game_random)());
+    PART01_STAT(143) = (*(floor__p01a *)floor)(template->stat[5].base + template->stat[5].range * (*(game_random__p01a *)game_random)());
+    if (*(unsigned char *)((char *)current_player + 243) == 4)
+        PART01_STAT(55) = (*(floor__p01a *)floor)(600.0 + 200.0 * (*(game_random__p01a *)game_random)());
+    (*(sprintf__p01a *)sprintf)(message_buffer, "Strength    :  %2.0f  Quickness:  %2.0f  Mana       :  %2.0f", PART01_STAT(71), PART01_STAT(119), PART01_STAT(151));
     (*(prf__p01a *)prf)("\r%s\r", message_buffer);
-    (*(sprintf__p01a *)sprintf)(message_buffer, "Energy Level:  %2.0f  Brains   :  %2.0f  Magic Level:  %2.0f", PART01_STAT(0x5f), PART01_STAT(0x9f), PART01_STAT(0x8f));
+    (*(sprintf__p01a *)sprintf)(message_buffer, "Energy Level:  %2.0f  Brains   :  %2.0f  Magic Level:  %2.0f", PART01_STAT(95), PART01_STAT(159), PART01_STAT(143));
     (*(prf__p01a *)prf)("%s\r\r", message_buffer);
     (*(prf__p01a *)prf)("Press 'Y' to accept these stats or [ENTER] to reroll: ");
 }

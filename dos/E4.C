@@ -105,7 +105,7 @@ typedef struct p03a_ew_player {
     double circle /* +0x112 */;
     char reserved_011a /* +0x11A */[8];
     int at_throne /* +0x122 */, beyond_no_return /* +0x124 */, in_dead_marshes /* +0x126 */;
-    char reserved_0128 /* +0x128 */[0x190-0x128];
+    char reserved_0128 /* +0x128 */[400-296];
 } p03a_EW_PLAYER;
 
 
@@ -373,7 +373,7 @@ void far _loadds print_game_message(long value);
 
 
 typedef struct p04a_ew_player_state {
-    unsigned char preceding_fields /* +0x00 */[0x102];
+    unsigned char preceding_fields /* +0x00 */[258];
     int state /* +0x102 */;
     int saved_state /* +0x104 */;
 } p04a_EW_PLAYER_STATE;
@@ -392,13 +392,13 @@ extern void far update_high_score(void);
 void far _loadds save_character(void);
 #pragma option -a-
 typedef struct p04a_ew_rest_player {
-    char prefix /* +0x00 */[0x3f];
+    char prefix /* +0x00 */[63];
     double level /* +0x3F */;
-    char gap47 /* +0x47 */[0x18];
+    char gap47 /* +0x47 */[24];
     double health /* +0x5F */, base_health /* +0x67 */, bonus_health /* +0x6F */;
-    char gap77 /* +0x77 */[0x20];
+    char gap77 /* +0x77 */[32];
     double energy /* +0x97 */;
-    char gap9f /* +0x9F */[0x63];
+    char gap9f /* +0x9F */[99];
     int state /* +0x102 */;
     char gap104 /* +0x104 */[14];
     double experience /* +0x112 */;
@@ -445,13 +445,13 @@ void far _loadds update_high_score(void);
 typedef struct p04a_ew_king_player {
     char name /* +0x00 */[30];
     char description /* +0x1E */[20];
-    char gap32 /* +0x32 */[0xc2];
+    char gap32 /* +0x32 */[194];
     int player_class /* +0xF4 */;
     int gapf6 /* +0xF6 */;
     int counter /* +0xF8 */;
     char gapfa /* +0xFA */[8];
     int state /* +0x102 */;
-    char rest /* +0x104 */[0x8c];
+    char rest /* +0x104 */[140];
 } p04a_EW_KING_PLAYER;
 
 
@@ -477,9 +477,9 @@ typedef struct p04a_ew_visible_player {
     long flags /* +0x33 */;
     char gap37 /* +0x37 */[8];
     double level /* +0x3F */;
-    char gap47 /* +0x47 */[0x80];
+    char gap47 /* +0x47 */[128];
     double x /* +0xC7 */, y /* +0xCF */;
-    char gapd7 /* +0xD7 */[0x1d];
+    char gapd7 /* +0xD7 */[29];
     int player_class /* +0xF4 */;
     char gapf6 /* +0xF6 */[12];
     int state /* +0x102 */;
@@ -487,7 +487,7 @@ typedef struct p04a_ew_visible_player {
     int vision /* +0x10A */;
     char gap10c /* +0x10C */[4];
     int blind /* +0x110 */;
-    char suffix /* +0x112 */[0x7e];
+    char suffix /* +0x112 */[126];
 } p04a_EW_VISIBLE_PLAYER;
 typedef p04a_EW_VISIBLE_PLAYER * far ew_scan_player__p04a;
 typedef p04a_EW_VISIBLE_PLAYER * far ew_players__p04a;
@@ -505,7 +505,7 @@ typedef char * far character_status__p04a(void *p);
 void far _loadds list_players(void);
 #pragma option -a-
 typedef struct p04a_ew_money_player {
-    char prefix /* +0x00 */[0xaf];
+    char prefix /* +0x00 */[175];
     double gold /* +0xAF */, gems /* +0xB7 */;
 } p04a_EW_MONEY_PLAYER;
 typedef double far ew_floor__p04a(double);
@@ -517,27 +517,27 @@ typedef void far show_nearby_players__p04a(void);
 
 #pragma option -a-
 typedef struct p04a_ew_event_player {
-    char p0 /* +0x00 */[0x37];
+    char p0 /* +0x00 */[55];
     double experience /* +0x37 */;
-    char p3f /* +0x3F */[0x20];
+    char p3f /* +0x3F */[32];
     double health /* +0x5F */, base_health /* +0x67 */, bonus_health /* +0x6F */;
-    char p77 /* +0x77 */[0x20];
+    char p77 /* +0x77 */[32];
     double brains /* +0x97 */;
     char p9f /* +0x9F */[8];
     double poison /* +0xA7 */, gold /* +0xAF */;
     char pb7 /* +0xB7 */[8];
     double sin /* +0xBF */;
-    char pc7 /* +0xC7 */[0x2c];
+    char pc7 /* +0xC7 */[44];
     unsigned char race /* +0xF3 */;
     char pf4 /* +0xF4 */[8];
     int amulets /* +0xFC */, holy_water /* +0xFE */;
-    char p100 /* +0x100 */[0x10];
+    char p100 /* +0x100 */[16];
     int blind /* +0x110 */;
 } p04a_EW_EVENT_PLAYER;
 typedef struct p04a_ew_race_record {
     char p0 /* +0x00 */[16];
     double poison_factor /* +0x10 */;
-    char p18 /* +0x18 */[0x9a];
+    char p18 /* +0x18 */[154];
 } p04a_EW_RACE_RECORD;
 typedef p04a_EW_RACE_RECORD far ew_races__p04a[];
 

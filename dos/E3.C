@@ -579,7 +579,7 @@ typedef struct p03a_ew_player {
     double circle /* +0x112 */;
     char reserved_011a /* +0x11A */[8];
     int at_throne /* +0x122 */, beyond_no_return /* +0x124 */, in_dead_marshes /* +0x126 */;
-    char reserved_0128 /* +0x128 */[0x190-0x128];
+    char reserved_0128 /* +0x128 */[400-296];
 } p03a_EW_PLAYER;
 
 
@@ -947,7 +947,7 @@ void far _loadds dispatch_command(void)
  */
 void far _loadds leave_world(void)
 {
-    switch (*(int *)((char *)current_player + 0x102)) {
+    switch (*(int *)((char *)current_player + 258)) {
     case 5:
         (*(prfmsg__p01a *)prfmsg)(70);
         break;
@@ -1114,9 +1114,9 @@ void far _loadds command_look(void)
 {
     current_monster = active_monsters + usrnum * 128;
     (*(show_surroundings__p02a *)show_surroundings)();
-    if (PLAYER_WORD(0x102) == 5) {
-        (*(ew_sprintf__p02a *)sprintf)(message_buffer, ((char *)"You are being attacked by %s, EXP: %.0f (Size: %.0f)"), ((current_player__p02a)current_player) + 0x12a,
-                   *(double *)(current_monster + 0x22), PLAYER_DOUBLE(0x112));
+    if (PLAYER_WORD(258) == 5) {
+        (*(ew_sprintf__p02a *)sprintf)(message_buffer, ((char *)"You are being attacked by %s, EXP: %.0f (Size: %.0f)"), ((current_player__p02a)current_player) + 298,
+                   *(double *)(current_monster + 34), PLAYER_DOUBLE(274));
         (*(print_text__p02a *)print_game_message)((*(spr__p02a *)spr)(((char *)"%s"), message_buffer));
     }
 }
@@ -1144,8 +1144,8 @@ void far _loadds show_nearby_players(void)
     (*(ew_setmem__p02a *)setmem)(names, 100, 0);
     for (i = 0; i < 4; ++i) seen[i] = 0;
     (*(ew_strcpy__p02a *)strcpy)(direction, ((char *)" "));
-    x = PLAYER_DOUBLE(0xc7);
-    y = PLAYER_DOUBLE(0xcf);
+    x = PLAYER_DOUBLE(199);
+    y = PLAYER_DOUBLE(207);
     for (scan_player = game_players, i = 0; i < nterms; ++scan_player, ++i) {
         if ((char *)scan_player != ((current_player__p02a)current_player) && (*(unsigned long *)((char *)scan_player + 0x33) & 2L)) {
             if (SCAN_DOUBLE(0xc7) == x && SCAN_DOUBLE(0xcf) == y)
@@ -1190,7 +1190,7 @@ void far _loadds show_nearby_players(void)
  */
 void far _loadds command_fight(void)
 {
-    if (PLAYER_WORD(0x102) == 5) {
+    if (PLAYER_WORD(258) == 5) {
         if ((*(sameto__p02a *)sameto)(margv[0], ((char *)"melee")))
             (*(player_attack__p02a *)player_attack)(1);
         else if ((*(sameto__p02a *)sameto)(margv[0], ((char *)"skirmish")))
@@ -1316,14 +1316,14 @@ void far _loadds command_hunt(void)
 {
     (*(outprf__p02a *)outprf)(usrnum);
     (*(clrprf__p02a *)clrprf)();
-    if (PLAYER_WORD(0x102) == 5)
+    if (PLAYER_WORD(258) == 5)
         (*(prfmsg__p02a *)prfmsg)(58);
-    else if (PLAYER_WORD(0x122) != 0)
+    else if (PLAYER_WORD(290) != 0)
         (*(prfmsg__p02a *)prfmsg)(59);
-    else if (PLAYER_WORD(0xf4) == 3)
+    else if (PLAYER_WORD(244) == 3)
         (*(prfmsg__p02a *)prfmsg)(60);
     else {
-        PLAYER_DOUBLE(0xbf) += 1e-06;
+        PLAYER_DOUBLE(191) += 1e-06;
         (*(prfmsg__p02a *)prfmsg)(57);
         (*(monster_encounter__p02a *)monster_encounter)(-1);
     }
@@ -1343,7 +1343,7 @@ void far _loadds command_cast(void)
 {
     (*(outprf__p02a *)outprf)(usrnum);
     (*(clrprf__p02a *)clrprf)();
-    if (PLAYER_WORD(0x102) == 5) {
+    if (PLAYER_WORD(258) == 5) {
         if (margc == 2) {
             if ((*(sameas__p02a *)sameas)(margv[1], ((char *)"calamity"))) (*(cast_combat_spell__p02a *)cast_combat_spell)(1);
             else if ((*(sameas__p02a *)sameas)(margv[1], ((char *)"magicbolt"))) (*(cast_combat_spell__p02a *)cast_combat_spell)(2);
@@ -1373,16 +1373,16 @@ void far _loadds command_cloak(void)
     (*(outprf__p02a *)outprf)(usrnum);
     (*(clrprf__p02a *)clrprf)();
     if (!(PLAYER_DOUBLE(0x3f) < 7.0 ||
-          PLAYER_DOUBLE(0x8f) < 20.0)) {
-        if (PLAYER_WORD(0x102) == 2) {
-            if (PLAYER_DOUBLE(0x97) < 35.0)
+          PLAYER_DOUBLE(143) < 20.0)) {
+        if (PLAYER_WORD(258) == 2) {
+            if (PLAYER_DOUBLE(151) < 35.0)
                 (*(print_text__p02a *)print_game_message)(((char *)"Not enough mana to cloak."));
             else {
-                PLAYER_DOUBLE(0x97) -= 35.0;
+                PLAYER_DOUBLE(151) -= 35.0;
                 (*(change_play_state__p02a *)change_play_state)(3);
                 (*(print_text__p02a *)print_game_message)(((char *)"You shroud yourself in a veil of darkness..."));
             }
-        } else if (PLAYER_WORD(0x102) == 3) {
+        } else if (PLAYER_WORD(258) == 3) {
             (*(print_text__p02a *)print_game_message)(((char *)"Okay, you're not cloaked anymore."));
             (*(change_play_state__p02a *)change_play_state)(2);
         } else (*(prfmsg__p02a *)prfmsg)(24);
@@ -1460,7 +1460,7 @@ void far _loadds reset_world_notices(void)
             (*(ew_fclose__p02a *)fclose)(file);
             (*(ew_unlink__p02a *)unlink)(*name);
         }
-        if ((handle = (*(ew_creat__p02a *)creat)(*name, 0x1b0)) < 0)
+        if ((handle = (*(ew_creat__p02a *)creat)(*name, 432)) < 0)
             (*(catastro__p02a *)catastro)(((char *)"PHANT: Cannot create %s."), *name);
         (*(ew_close__p02a *)close)(handle);
     }
@@ -1487,7 +1487,7 @@ void far _loadds command_move(void)
     else if (PLAYER_WORD(0x102) == 2 || PLAYER_WORD(0x102) == 3) {
         x = (*(ew_atol__p02a *)atol)(margv[1]);
         y = (*(ew_atol__p02a *)atol)(margv[2]);
-        if (PLAYER_DOUBLE(0x3f) * 1.5 + 1.0 <
+        if (PLAYER_DOUBLE(63) * 1.5 + 1.0 <
             (*(world_distance__p02a *)world_distance)(PLAYER_DOUBLE(0xc7), x, PLAYER_DOUBLE(0xcf), y) && !(*(hasmkey__p02a *)hasmkey)(2))
             (*(prf__p02a *)prf)(too_far_text);
         else {
@@ -1512,12 +1512,12 @@ void far _loadds command_buy(void)
     double quantity, cost, special_cost;
     int cheated = 0;
     register int available, i;
-    available = (int)((*(sqrt__p02a *)sqrt)((*(fabs__p02a *)fabs)(PLAYER_DOUBLE(0xc7) / 100.0)) + 1.0);
+    available = (int)((*(sqrt__p02a *)sqrt)((*(fabs__p02a *)fabs)(PLAYER_DOUBLE(199) / 100.0)) + 1.0);
     available = available > 7 ? 7 : available;
-    special_cost = (PLAYER_DOUBLE(0x3f) + 5.0) * 1000.0;
+    special_cost = (PLAYER_DOUBLE(63) + 5.0) * 1000.0;
     (*(outprf__p02a *)outprf)(usrnum);
     (*(clrprf__p02a *)clrprf)();
-    if (PLAYER_WORD(0x102) != 6) (*(print_text__p02a *)print_game_message)(((char *)"You're not at a trading post! Go find one..."));
+    if (PLAYER_WORD(258) != 6) (*(print_text__p02a *)print_game_message)(((char *)"You're not at a trading post! Go find one..."));
     else {
         if (margc == 1) {
             (*(prf__p02a *)prf)(((char *)"What what would you like to buy?\r"));
@@ -1533,14 +1533,14 @@ void far _loadds command_buy(void)
                 if (margc == 3) {
                     quantity = (*(ew_atol__p02a *)atol)(margv[2]);
                     cost = shop_inventory[0].price * quantity;
-                    if (PLAYER_DOUBLE(0xaf) < cost) {
+                    if (PLAYER_DOUBLE(175) < cost) {
                         (*(ew_sprintf__p02a *)sprintf)(message_buffer, ((char *)"Mana is one per %.0f gold piece. You don't have enough!\r"), shop_inventory[0].price);
                         (*(print_text__p02a *)print_game_message)((*(spr__p02a *)spr)(((char *)"%s"), message_buffer));
                     } else {
-                        PLAYER_DOUBLE(0xaf) -= cost;
+                        PLAYER_DOUBLE(175) -= cost;
                         if ((*(game_random__p02a *)game_random)() < 0.02) cheated = 1;
                         else {
-                            PLAYER_DOUBLE(0x97) += quantity;
+                            PLAYER_DOUBLE(151) += quantity;
                             (*(prfmsg__p02a *)prfmsg)(75);
                         }
                     }
@@ -1549,15 +1549,15 @@ void far _loadds command_buy(void)
                 if (margc == 3) {
                     quantity = (*(ew_atol__p02a *)atol)(margv[2]);
                     cost = shop_inventory[1].price * quantity;
-                    if (PLAYER_DOUBLE(0xaf) < cost) {
+                    if (PLAYER_DOUBLE(175) < cost) {
                         (*(ew_sprintf__p02a *)sprintf)(message_buffer, ((char *)"Shields are %.0f gp per +1. You don't have enough!\r"), shop_inventory[1].price);
                         (*(print_text__p02a *)print_game_message)((*(spr__p02a *)spr)(((char *)"%s"), message_buffer));
-                    } else if (PLAYER_DOUBLE(0x6f) > quantity) (*(prf__p02a *)prf)(no_improvement_text);
+                    } else if (PLAYER_DOUBLE(111) > quantity) (*(prf__p02a *)prf)(no_improvement_text);
                     else {
-                        PLAYER_DOUBLE(0xaf) -= cost;
+                        PLAYER_DOUBLE(175) -= cost;
                         if ((*(game_random__p02a *)game_random)() < 0.02) cheated = 1;
                         else {
-                            PLAYER_DOUBLE(0x6f) = quantity;
+                            PLAYER_DOUBLE(111) = quantity;
                             (*(prfmsg__p02a *)prfmsg)(75);
                         }
                     }
@@ -1566,17 +1566,17 @@ void far _loadds command_buy(void)
                 if (margc == 3) {
                     quantity = (*(ew_atol__p02a *)atol)(margv[2]);
                     cost = shop_inventory[2].price * quantity;
-                    if (PLAYER_DOUBLE(0xaf) < cost) {
+                    if (PLAYER_DOUBLE(175) < cost) {
                         (*(ew_sprintf__p02a *)sprintf)(message_buffer, ((char *)"A book costs %.0f gp. You don't have enough!\r"), shop_inventory[2].price);
                         (*(print_text__p02a *)print_game_message)((*(spr__p02a *)spr)(((char *)"%s"), message_buffer));
                     } else {
-                        PLAYER_DOUBLE(0xaf) -= cost;
+                        PLAYER_DOUBLE(175) -= cost;
                         if ((*(game_random__p02a *)game_random)() < 0.02) cheated = 1;
                         else if (PLAYER_DOUBLE(0x3f) / 10.0 < (*(game_random__p02a *)game_random)() * quantity && quantity != 1.0) {
                             (*(print_text__p02a *)print_game_message)(((char *)"You blew your mind!"));
-                            PLAYER_DOUBLE(0x9f) /= 5.0;
+                            PLAYER_DOUBLE(159) /= 5.0;
                         } else {
-                            PLAYER_DOUBLE(0x9f) += (*(floor__p02a *)floor)(quantity) * (*(floor__p02a *)floor)((*(game_random__p02a *)game_random)() * 8.0 + 20.0);
+                            PLAYER_DOUBLE(159) += (*(floor__p02a *)floor)(quantity) * (*(floor__p02a *)floor)((*(game_random__p02a *)game_random)() * 8.0 + 20.0);
                             (*(prfmsg__p02a *)prfmsg)(75);
                         }
                     }
@@ -1585,15 +1585,15 @@ void far _loadds command_buy(void)
                 if (margc == 3) {
                     quantity = (*(ew_atol__p02a *)atol)(margv[2]);
                     cost = shop_inventory[3].price * quantity;
-                    if (PLAYER_DOUBLE(0xaf) < cost) {
+                    if (PLAYER_DOUBLE(175) < cost) {
                         (*(ew_sprintf__p02a *)sprintf)(message_buffer, ((char *)"Swords are %.0f gp per +1. You don't have enough!\r"), shop_inventory[3].price);
                         (*(print_text__p02a *)print_game_message)((*(spr__p02a *)spr)(((char *)"%s"), message_buffer));
-                    } else if (PLAYER_DOUBLE(0x4f) > quantity) (*(prf__p02a *)prf)(no_improvement_text);
+                    } else if (PLAYER_DOUBLE(79) > quantity) (*(prf__p02a *)prf)(no_improvement_text);
                     else {
-                        PLAYER_DOUBLE(0xaf) -= cost;
+                        PLAYER_DOUBLE(175) -= cost;
                         if ((*(game_random__p02a *)game_random)() < 0.02) cheated = 1;
                         else {
-                            PLAYER_DOUBLE(0x4f) = quantity;
+                            PLAYER_DOUBLE(79) = quantity;
                             (*(prfmsg__p02a *)prfmsg)(75);
                         }
                     }
@@ -1602,14 +1602,14 @@ void far _loadds command_buy(void)
                 if (margc == 3) {
                     quantity = (*(ew_atol__p02a *)atol)(margv[2]);
                     cost = shop_inventory[4].price * quantity;
-                    if (PLAYER_DOUBLE(0xaf) < cost) {
+                    if (PLAYER_DOUBLE(175) < cost) {
                         (*(ew_sprintf__p02a *)sprintf)(message_buffer, ((char *)"A charm costs %.0f gp. You don't have enough!\r"), shop_inventory[4].price);
                         (*(print_text__p02a *)print_game_message)((*(spr__p02a *)spr)(((char *)"%s"), message_buffer));
                     } else {
-                        PLAYER_DOUBLE(0xaf) -= cost;
+                        PLAYER_DOUBLE(175) -= cost;
                         if ((*(game_random__p02a *)game_random)() < 0.02) cheated = 1;
                         else {
-                            PLAYER_WORD(0xfa) += quantity;
+                            PLAYER_WORD(250) += quantity;
                             (*(prfmsg__p02a *)prfmsg)(75);
                         }
                     }
@@ -1618,29 +1618,29 @@ void far _loadds command_buy(void)
                 if (margc == 3) {
                     quantity = (*(ew_atol__p02a *)atol)(margv[2]);
                     cost = shop_inventory[5].price * quantity;
-                    if (PLAYER_DOUBLE(0xaf) < cost) {
+                    if (PLAYER_DOUBLE(175) < cost) {
                         (*(ew_sprintf__p02a *)sprintf)(message_buffer, ((char *)"Quicksilver is %.0f gp per +1. You don't have enough!\r"), shop_inventory[5].price);
                         (*(print_text__p02a *)print_game_message)((*(spr__p02a *)spr)(((char *)"%s"), message_buffer));
-                    } else if (PLAYER_DOUBLE(0x7f) > quantity) (*(prf__p02a *)prf)(no_improvement_text);
+                    } else if (PLAYER_DOUBLE(127) > quantity) (*(prf__p02a *)prf)(no_improvement_text);
                     else {
-                        PLAYER_DOUBLE(0xaf) -= cost;
+                        PLAYER_DOUBLE(175) -= cost;
                         if ((*(game_random__p02a *)game_random)() < 0.02) cheated = 1;
                         else {
-                            PLAYER_DOUBLE(0x7f) = quantity;
+                            PLAYER_DOUBLE(127) = quantity;
                             (*(prfmsg__p02a *)prfmsg)(75);
                         }
                     }
                 } else (*(prfmsg__p02a *)prfmsg)(74);
             } else if (available > 6 && (*(sameas__p02a *)sameas)(margv[1], ((char *)"blessing"))) {
-                if (PLAYER_WORD(0x10c) != 0) (*(print_text__p02a *)print_game_message)(((char *)"You already have a blessing."));
-                else if (PLAYER_DOUBLE(0xaf) < special_cost) {
+                if (PLAYER_WORD(268) != 0) (*(print_text__p02a *)print_game_message)(((char *)"You already have a blessing."));
+                else if (PLAYER_DOUBLE(175) < special_cost) {
                     (*(ew_sprintf__p02a *)sprintf)(message_buffer, ((char *)"A blessing requires a %.0f gp donation. You don't have enough!"), special_cost);
                     (*(print_text__p02a *)print_game_message)((*(spr__p02a *)spr)(((char *)"%s"), message_buffer));
                 } else {
-                    PLAYER_DOUBLE(0xaf) -= special_cost;
+                    PLAYER_DOUBLE(175) -= special_cost;
                     if ((*(game_random__p02a *)game_random)() < 0.02) cheated = 1;
                     else {
-                        PLAYER_WORD(0x10c) = 1;
+                        PLAYER_WORD(268) = 1;
                         (*(prfmsg__p02a *)prfmsg)(75);
                     }
                 }
@@ -1648,8 +1648,8 @@ void far _loadds command_buy(void)
         }
         if (cheated) {
             (*(print_text__p02a *)print_game_message)(((char *)"The merchant stole your money!"));
-            (*(move_current_player__p02a *)move_current_player)(PLAYER_DOUBLE(0xc7) - PLAYER_DOUBLE(0xc7) / 10.0,
-                          PLAYER_DOUBLE(0xcf) - PLAYER_DOUBLE(0xcf) / 10.0, 0);
+            (*(move_current_player__p02a *)move_current_player)(PLAYER_DOUBLE(199) - PLAYER_DOUBLE(199) / 10.0,
+                          PLAYER_DOUBLE(207) - PLAYER_DOUBLE(207) / 10.0, 0);
         }
     }
 }
@@ -1668,7 +1668,7 @@ void far _loadds command_leave_shop(void)
 {
     (*(outprf__p02a *)outprf)(usrnum);
     (*(clrprf__p02a *)clrprf)();
-    if (PLAYER_WORD(0x102) == 6) {
+    if (PLAYER_WORD(258) == 6) {
         (*(print_text__p02a *)print_game_message)(((char *)"You leave the trading post in search of..."));
         (*(change_play_state__p02a *)change_play_state)(2);
         (*(move_current_player__p02a *)move_current_player)(0.0, 0.0, 2);
@@ -1718,13 +1718,13 @@ void far _loadds command_sysop(void)
     (*(clrprf__p02a *)clrprf)();
     if (margc > 1) {
         if ((*(sameas__p02a *)sameas)(margv[1], ((char *)"heal"))) {
-            PLAYER_DOUBLE(0x5f) = PLAYER_DOUBLE(0x67);
-            PLAYER_DOUBLE(0xa7) = PLAYER_DOUBLE(0xbf) = 0.0;
+            PLAYER_DOUBLE(95) = PLAYER_DOUBLE(103);
+            PLAYER_DOUBLE(167) = PLAYER_DOUBLE(191) = 0.0;
             (*(print_text__p02a *)print_game_message)(((char *)"Boy, that felt good!"));
         } else if ((*(sameas__p02a *)sameas)(margv[1], ((char *)"reset")))
             reset_world_notices();
         else if ((*(sameas__p02a *)sameas)(margv[1], ((char *)"crown")))
-            ++PLAYER_WORD(0xf8);
+            ++PLAYER_WORD(248);
         else (*(prfmsg__p02a *)prfmsg)(39);
     } else (*(prfmsg__p02a *)prfmsg)(39);
 }
@@ -1764,7 +1764,7 @@ void far _loadds command_collect(void)
     double zero;
     (*(outprf__p02a *)outprf)(usrnum);
     (*(clrprf__p02a *)clrprf)();
-    if (PLAYER_WORD(0xf4) == 1) {
+    if (PLAYER_WORD(244) == 1) {
         if ((file = (*(ew_fopen__p02a *)fopen)(((char *)"gold"), ((char *)"r+"))) != 0) {
             (*(ew_fread__p02a *)fread)(&amount, 8, 1, file);
             (*(ew_fseek__p02a *)fseek)(file, 0L, 0);
@@ -1773,7 +1773,7 @@ void far _loadds command_collect(void)
             (*(ew_fclose__p02a *)fclose)(file);
         }
         (*(ew_sprintf__p02a *)sprintf)(message_buffer, ((char *)"You have collected %.0f in gold."), amount);
-        PLAYER_DOUBLE(0xaf) += (*(floor__p02a *)floor)(amount);
+        PLAYER_DOUBLE(175) += (*(floor__p02a *)floor)(amount);
         (*(print_text__p02a *)print_game_message)((*(spr__p02a *)spr)(((char *)"%s"), message_buffer));
     } else (*(print_text__p02a *)print_game_message)(((char *)"You need to be the KING before you can collect taxes"));
 }

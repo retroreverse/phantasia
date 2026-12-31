@@ -41,11 +41,11 @@ typedef void far setmem__p04b(void *, unsigned, char);
 typedef void far change_play_state__p04b(int);
 #pragma option -a-
 typedef struct p04b_ew_encounter_player {
-    char p0 /* +0x00 */[0x5f];
+    char p0 /* +0x00 */[95];
     double health /* +0x5F */;
-    char p67 /* +0x67 */[0x20];
+    char p67 /* +0x67 */[32];
     double speed /* +0x87 */;
-    char p8f /* +0x8F */[0x6b];
+    char p8f /* +0x8F */[107];
     int lives /* +0xFA */;
     char pfc /* +0xFC */[6];
     int state /* +0x102 */;
@@ -58,13 +58,13 @@ typedef struct p04b_ew_encounter_player {
     char monster_name /* +0x12A */[102];
 } p04b_EW_ENCOUNTER_PLAYER;
 typedef struct p04b_ew_encounter_session {
-    char p0 /* +0x00 */[0x12];
+    char p0 /* +0x00 */[18];
     double speed /* +0x12 */;
     char p1a /* +0x1A */[8];
     double reward /* +0x22 */;
-    char p2a /* +0x2A */[0x18];
+    char p2a /* +0x2A */[24];
     double max_speed /* +0x42 */;
-    char p4a /* +0x4A */[0x1a];
+    char p4a /* +0x4A */[26];
     int monster_type /* +0x64 */;
 } p04b_EW_ENCOUNTER_SESSION;
 
@@ -85,27 +85,27 @@ extern void far end_encounter(void);
 void far _loadds monster_encounter(int monster);
 extern void far _loadds end_encounter(void);
 typedef struct p04b_ew_recovery_player {
-    unsigned char prefix /* +0x00 */[0x47];
+    unsigned char prefix /* +0x00 */[71];
     double strength /* +0x47 */;
-    unsigned char gap4f /* +0x4F */[0x10];
+    unsigned char gap4f /* +0x4F */[16];
     double current_health /* +0x5F */;
     double base_health /* +0x67 */;
     double bonus_health /* +0x6F */;
-    unsigned char middle /* +0x77 */[0x18];
+    unsigned char middle /* +0x77 */[24];
     double magic /* +0x8F */;
     double mana /* +0x97 */;
     double brains /* +0x9F */;
     double recovery /* +0xA7 */;
-    unsigned char suffix /* +0xAF */[0x10];
+    unsigned char suffix /* +0xAF */[16];
     double sin /* +0xBF */;
-    unsigned char gapc7 /* +0xC7 */[0x2d];
+    unsigned char gapc7 /* +0xC7 */[45];
     int player_class /* +0xF4 */;
     unsigned char gapf6 /* +0xF6 */[4];
     int charms /* +0xFA */;
     int amulets /* +0xFC */;
-    unsigned char gapfe /* +0xFE */[0x14];
+    unsigned char gapfe /* +0xFE */[20];
     double level /* +0x112 */;
-    unsigned char gap11a /* +0x11A */[0x0c];
+    unsigned char gap11a /* +0x11A */[12];
     int special_random /* +0x126 */;
 } p04b_EW_RECOVERY_PLAYER;
 
@@ -120,9 +120,9 @@ extern void far copy_monster_name(void);
 int far _loadds choose_monster(void);
 #pragma option -a-
 typedef struct p04b_ew_combat_session {
-    char prefix /* +0x00 */[0x1a];
+    char prefix /* +0x00 */[26];
     double health /* +0x1A */, reward /* +0x22 */, chance /* +0x2A */;
-    char gap32 /* +0x32 */[0x30];
+    char gap32 /* +0x32 */[48];
     int treasure /* +0x62 */, monster_type /* +0x64 */;
     char name /* +0x66 */[26];
 } p04b_EW_COMBAT_SESSION;
@@ -130,9 +130,9 @@ typedef struct p04b_ew_combat_player {
     char prefix /* +0x00 */[30];
     char name /* +0x1E */[25];
     double experience /* +0x37 */;
-    char gap3f /* +0x3F */[0xac];
+    char gap3f /* +0x3F */[172];
     int combat_flag /* +0xEB */;
-    char gaped /* +0xED */[0x23];
+    char gaped /* +0xED */[35];
     int blind /* +0x110 */;
     double level /* +0x112 */;
     char gap11a /* +0x11A */[16];
@@ -149,18 +149,18 @@ typedef double far ew_pow__p04b(double, double);
 extern void far find_treasure(void);
 #pragma option -a-
 typedef struct p04b_ew_attack_player {
-    char p0 /* +0x00 */[0x37];
+    char p0 /* +0x00 */[55];
     double experience /* +0x37 */;
     char p3f /* +0x3F */[8];
     double strength /* +0x47 */, sword /* +0x4F */, battle_strength /* +0x57 */, health /* +0x5F */, base_health /* +0x67 */, shield /* +0x6F */;
     double quick /* +0x77 */;
-    char p7f /* +0x7F */[0x18];
+    char p7f /* +0x7F */[24];
     double mana /* +0x97 */, brains /* +0x9F */, poison /* +0xA7 */, gold /* +0xAF */, gems /* +0xB7 */;
-    char pbf /* +0xBF */[0x28];
+    char pbf /* +0xBF */[40];
     int ring /* +0xE7 */;
     char pe9 /* +0xE9 */[2];
     int ring_flag /* +0xEB */;
-    char ped /* +0xED */[0xb];
+    char ped /* +0xED */[11];
     int crowns /* +0xF8 */;
     char pfa /* +0xFA */[4];
     int holy_water /* +0xFE */;
@@ -225,18 +225,18 @@ typedef struct p04b_ew_monster_record {
     char name /* +0x66 */[26];
 } p04b_EW_MONSTER_RECORD;
 typedef struct p04b_ew_monster_player {
-    char p0 /* +0x00 */[0x57];
+    char p0 /* +0x00 */[87];
     double strength /* +0x57 */, health /* +0x5F */, base_health /* +0x67 */, bonus_health /* +0x6F */;
-    char p77 /* +0x77 */[0x10];
+    char p77 /* +0x77 */[16];
     double speed /* +0x87 */;
-    char p8f /* +0x8F */[0x10];
+    char p8f /* +0x8F */[16];
     double brains /* +0x9F */;
-    char pa7 /* +0xA7 */[0x4d];
+    char pa7 /* +0xA7 */[77];
     int player_class /* +0xF4 */;
-    char pf6 /* +0xF6 */[0x1a];
+    char pf6 /* +0xF6 */[26];
     int blind /* +0x110 */;
     double level /* +0x112 */;
-    char p11a /* +0x11A */[0x10];
+    char p11a /* +0x11A */[16];
     char monster_name /* +0x12A */[102];
 } p04b_EW_MONSTER_PLAYER;
 
@@ -245,11 +245,11 @@ void far _loadds prepare_monster(int monster);
 void far _loadds copy_monster_name(void);
 #pragma option -a-
 typedef struct p04b_ew_treasure_player {
-    char p0 /* +0x00 */[0x37];
+    char p0 /* +0x00 */[55];
     double experience /* +0x37 */, rank /* +0x3F */, sword_bonus /* +0x47 */, sword /* +0x4F */, strength /* +0x57 */;
     double health /* +0x5F */, base_health /* +0x67 */, shield /* +0x6F */, boots /* +0x77 */, quicksilver /* +0x7F */, speed /* +0x87 */;
     double magic /* +0x8F */, mana /* +0x97 */, brains /* +0x9F */, poison /* +0xA7 */, gold /* +0xAF */, gems /* +0xB7 */, sin /* +0xBF */, x /* +0xC7 */, y /* +0xCF */;
-    char pd7 /* +0xD7 */[0x10];
+    char pd7 /* +0xD7 */[16];
     int ring /* +0xE7 */, ring_duration /* +0xE9 */;
     char peb /* +0xEB */[8];
     unsigned char race /* +0xF3 */;
@@ -259,9 +259,9 @@ typedef struct p04b_ew_treasure_player {
     double level /* +0x112 */, battle_value /* +0x11A */;
 } p04b_EW_TREASURE_PLAYER;
 typedef struct p04b_ew_treasure_race {
-    char p0 /* +0x00 */[0x20];
+    char p0 /* +0x00 */[32];
     int ring_duration /* +0x20 */;
-    char p22 /* +0x22 */[0x90];
+    char p22 /* +0x22 */[144];
 } p04b_EW_TREASURE_RACE;
 
 typedef void far award_treasure__p04b(double, double);
@@ -737,8 +737,8 @@ void far _loadds copy_monster_name(void)
 
     user = (int) (*(floor__p04b *)floor)(0.0 + (*(ew_random__p04b *)game_random)() * 100.0);
     session = &active_monsters[user];
-    sprintf((char *)current_monster->bytes + 0x66,
-            (char *)session->bytes + 0x66);
+    sprintf((char *)current_monster->bytes + 102,
+            (char *)session->bytes + 102);
 }
 
 /* 5:1B16  (part04[PART04_SEG5=1,__BORLANDC__=1024]) */
