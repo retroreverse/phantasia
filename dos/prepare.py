@@ -11,11 +11,11 @@ from hashlib import sha256
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path.home().joinpath('agent/dedos')
+ROOT = Path(os.environ.get('RETRO_WORKSPACE', '.'))
 sys.path.insert(0, str(HERE / 'gen'))
 import wholedll, implib, humanize
 
-DEDOS = Path.home().joinpath('agent/dedos')
+DEDOS = Path(os.environ.get('RETRO_WORKSPACE', '.'))
 BC30 = DEDOS / 'toolchains/bc30'
 WGLIB = DEDOS / 'research/etele-wg2/toolchain/WG20DLIB'
 DLL = DEDOS / 'research/nextgen-bbs/linux-live/byo-all/phantasia/EWEPNT.DLL'      # read only

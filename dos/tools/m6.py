@@ -1,7 +1,7 @@
 """m6.py N [fn] [-c ctx]: compile seg6/part05.c as object N (12..15) with BC++ 3.0, compare each function with the original."""
 import sys, struct, shutil, re
-W='/home/retroreverse/agent/dedos/reconstructions/phantasia-decomp/build/whole-dll'
-sys.path.insert(0,W); sys.path.insert(0,W+'/gen'); sys.path.insert(0,'/home/retroreverse/agent/dedos/reconstructions/phantasia-decomp/scripts/vendor')
+W=os.path.join(os.environ.get('RETRO_WORKSPACE', '.'), 'reconstructions/phantasia-decomp/build/whole-dll')
+sys.path.insert(0,W); sys.path.insert(0,W+'/gen'); sys.path.insert(0,os.path.join(os.environ.get('RETRO_WORKSPACE', '.'), 'reconstructions/phantasia-decomp/scripts/vendor'))
 import dos, prepare, wholedll
 from pathlib import Path
 from iced_x86 import Decoder, Formatter, FormatterSyntax

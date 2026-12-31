@@ -1,6 +1,7 @@
+import os
 import sys
-sys.path.insert(0,'/home/retroreverse/agent/dedos/reconstructions/phantasia-decomp/scripts/vendor')
-sys.path.insert(0,'/home/retroreverse/agent/dedos/reconstructions/grimyre-decomp/build/whole-dll/gen')
+sys.path.insert(0,os.path.join(os.environ.get('RETRO_WORKSPACE', '.'), 'reconstructions/phantasia-decomp/scripts/vendor'))
+sys.path.insert(0,os.path.join(os.environ.get('RETRO_WORKSPACE', '.'), 'reconstructions/grimyre-decomp/build/whole-dll/gen'))
 from iced_x86 import Decoder, Formatter, FormatterSyntax
 from wholedll import NE
 from pathlib import Path

@@ -1,7 +1,8 @@
 """objdis.py FILE.OBJ: disassemble the code LEDATA of an OMF object (16-bit), mark fixups."""
+import os
 import sys, struct
-sys.path.insert(0,'/home/retroreverse/agent/dedos/reconstructions/phantasia-decomp/scripts/vendor')
-sys.path.insert(0,'/home/retroreverse/agent/dedos/reconstructions/phantasia-decomp/build/whole-dll/gen')
+sys.path.insert(0,os.path.join(os.environ.get('RETRO_WORKSPACE', '.'), 'reconstructions/phantasia-decomp/scripts/vendor'))
+sys.path.insert(0,os.path.join(os.environ.get('RETRO_WORKSPACE', '.'), 'reconstructions/phantasia-decomp/build/whole-dll/gen'))
 from iced_x86 import Decoder, Formatter, FormatterSyntax
 import omfdump, re
 def code(path):
