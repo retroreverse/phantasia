@@ -123,7 +123,6 @@ extern int far usrnum;
 #pragma option -a.
 /*
  * Dispatch the player's selected combat action.
- * Original address: 06:0000.
  */
 void far _loadds player_attack(int n)
 {
@@ -144,7 +143,6 @@ void far _loadds player_attack(int n)
 #pragma option -a.
 /*
  * Roll a melee hit and wear down the monster's strength.
- * Original address: 06:0059.
  */
 void far _loadds melee_attack(void)
 {
@@ -163,7 +161,6 @@ void far _loadds melee_attack(void)
 #pragma option -a.
 /*
  * Roll a skirmish hit and wear down the monster's speed.
- * Original address: 06:019E.
  */
 void far _loadds skirmish_attack(void)
 {
@@ -182,7 +179,6 @@ void far _loadds skirmish_attack(void)
 #pragma option -a.
 /*
  * Try to escape the monster using speed and brains.
- * Original address: 06:02E3.
  */
 void far _loadds evade_monster(void)
 {
@@ -204,7 +200,6 @@ void far _loadds evade_monster(void)
 #pragma option -a.
 /*
  * Leave the unused fourth combat action empty.
- * Original address: 06:040B.
  */
 void far _loadds unused_combat_action(void)
 {
@@ -216,7 +211,6 @@ void far _loadds unused_combat_action(void)
 #pragma option -a.
 /*
  * Nick the monster for experience and risk making it faster.
- * Original address: 06:0413.
  */
 void far _loadds nick_monster(void)
 {
@@ -242,7 +236,6 @@ void far _loadds nick_monster(void)
 #pragma option -a.
 /*
  * Try the encounter's one chance to ally or luck out.
- * Original address: 06:0608.
  */
 void far _loadds outwit_monster(void)
 {
@@ -273,7 +266,6 @@ void far _loadds outwit_monster(void)
 #pragma option -a.
 /*
  * Activate an owned ring for the encounter and count its remaining uses.
- * Original address: 06:0753.
  */
 void far _loadds use_combat_ring(void)
 {
@@ -296,7 +288,6 @@ void far _loadds use_combat_ring(void)
 #pragma option -a.
 /*
  * Check the spell's magic and mana requirements and apply its effect.
- * Original address: 06:07D1.
  */
 void far _loadds cast_combat_spell(int n)
 {

@@ -24,7 +24,6 @@ extern char near registration_alphabet[16];
 #pragma option -a- -Od -O1 -Z- -k- -r -O-p -O-g
 /*
  * Return the module's existing registration text for the host.
- * Original address: 06:17CE.
  */
 char * far _loadds module_registration(void)
 {
@@ -52,7 +51,6 @@ char * far _loadds module_registration(void)
 /*
  * Format the module's existing registration text.
  * Retain the original writable literal and its explicit trailing NUL (sic).
- * Original address: 06:183E.
  */
 char * far _loadds format_registration(long n)
 {

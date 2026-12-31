@@ -31,7 +31,6 @@ extern unsigned char far _ctype[];
 /*
  * Break game text at word boundaries to fit the requested width.
  * Unsigned indices preserve the original pointer arithmetic (sic).
- * Original address: 06:114B.
  */
 char * far _loadds wrap_game_text(char *s, unsigned width)
 {
@@ -55,7 +54,6 @@ char * far _loadds wrap_game_text(char *s, unsigned width)
 /*
  * Measure the next word with its leading whitespace.
  * Keep the -Og override and the early empty-string test for Borland (sic).
- * Original address: 06:11A3.
  */
 int far _loadds next_word_length(unsigned char *s)
 {
@@ -81,7 +79,6 @@ int far _loadds next_word_length(unsigned char *s)
 /*
  * Wrap the text and center each carriage-return-delimited line.
  * Return the original local buffer despite its expired lifetime (sic).
- * Original address: 06:1228.
  */
 char * far _loadds center_game_text(char *s, unsigned width)
 {

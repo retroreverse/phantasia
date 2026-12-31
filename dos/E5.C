@@ -339,7 +339,6 @@ extern int far usrnum;
 #pragma option -a.
 /*
  * Start an encounter or let the current monster take its turn.
- * Original address: 05:0000.
  */
 void far _loadds monster_encounter(int monster)
 {
@@ -400,7 +399,6 @@ void far _loadds monster_encounter(int monster)
 #pragma option -a.
 /*
  * Choose a monster using the character's level and encounter flags.
- * Original address: 05:0386.
  */
 int far _loadds choose_monster(void)
 {
@@ -433,7 +431,6 @@ int far _loadds choose_monster(void)
 /*
  * Apply the monster's special attack or its ordinary damage roll.
  * Both gotos share the ordinary attack expression so its literal stays last (sic).
- * Original address: 05:0518.
  */
 void far _loadds monster_attack(void)
 {
@@ -605,7 +602,6 @@ void far _loadds monster_attack(void)
 #pragma option -a.
 /*
  * Clear this user's monster and restore the previous play state.
- * Original address: 05:1202.
  */
 void far _loadds end_encounter(void)
 {
@@ -624,7 +620,6 @@ void far _loadds end_encounter(void)
 #pragma option -a.
 /*
  * Apply a player hit, then resolve retaliation or the victory reward.
- * Original address: 05:125A.
  */
 void far _loadds damage_monster(double hits)
 {
@@ -665,7 +660,6 @@ void far _loadds damage_monster(double hits)
 #pragma option -a.
 /*
  * Copy a monster template and scale it for the character and encounter.
- * Original address: 05:14CD.
  */
 void far _loadds prepare_monster(int monster)
 {
@@ -728,7 +722,6 @@ void far _loadds prepare_monster(int monster)
 /*
  * Copy a name from a randomly selected active monster record.
  * The source name remains a sprintf format string, as originally compiled (sic).
- * Original address: 05:1A9F.
  */
 void far _loadds copy_monster_name(void)
 {
@@ -756,7 +749,6 @@ void far _loadds copy_monster_name(void)
 #pragma option -Og
 /*
  * Roll the monster's treasure and apply the discovery to the character.
- * Original address: 05:1B16.
  */
 void far _loadds find_treasure(void)
 {
@@ -999,7 +991,6 @@ void far _loadds find_treasure(void)
 #pragma option -O-g
 /*
  * Consume a charm or amulet, otherwise weaken and poison the character.
- * Original address: 05:2C8C.
  */
 void far _loadds survive_curse(void)
 {
@@ -1028,7 +1019,6 @@ void far _loadds survive_curse(void)
 #pragma option -a.
 /*
  * Exchange two randomly chosen character attributes.
- * Original address: 05:2D5A.
  */
 void far _loadds scramble_stats(void)
 {

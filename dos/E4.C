@@ -599,7 +599,6 @@ extern int far usrnum;
 #pragma option -r-
 /*
  * Clear a new character's statistics and roll its gold and starting position.
- * Original address: 04:0000.
  */
 void far _loadds init_character(p03a_EW_PLAYER *player)
 {
@@ -657,7 +656,6 @@ void far _loadds init_character(p03a_EW_PLAYER *player)
 #pragma option -r-
 /*
  * Return the next game roll as a fraction below one.
- * Original address: 04:022D.
  */
 double far _loadds game_random(void)
 {
@@ -700,7 +698,6 @@ double far _loadds game_random(void)
 #pragma option -r-
 /*
  * Draw the location, energy, mana, strength and current status.
- * Original address: 04:024B.
  */
 void far _loadds show_status_panel(void)
 {
@@ -761,7 +758,6 @@ void far _loadds show_status_panel(void)
 #pragma option -r-
 /*
  * Print the character's attributes, possessions and blessings.
- * Original address: 04:0441.
  */
 void far _loadds show_character_stats(void)
 {
@@ -843,7 +839,6 @@ void far _loadds show_character_stats(void)
 #pragma option -r-
 /*
  * Choose the short description of a character's current state.
- * Original address: 04:08D3.
  */
 char * far _loadds character_status(p03a_EW_PLAYER *player)
 {
@@ -895,7 +890,6 @@ char * far _loadds character_status(p03a_EW_PLAYER *player)
 #pragma option -r-
 /*
  * Move the current character and update its circle and location flags.
- * Original address: 04:097B.
  */
 void far _loadds move_current_player(double x, double y, int mode)
 {
@@ -960,7 +954,6 @@ void far _loadds move_current_player(double x, double y, int mode)
 #pragma option -r-
 /*
  * Move a specified character and update its circle and location flags.
- * Original address: 04:0F60.
  */
 void far _loadds move_player(p03a_EW_PLAYER *player, double x, double y, int mode)
 {
@@ -1033,7 +1026,6 @@ void far _loadds move_player(p03a_EW_PLAYER *player, double x, double y, int mod
 #pragma option -r-
 /*
  * Measure the straight-line distance between two world coordinates.
- * Original address: 04:1457.
  */
 double far _loadds world_distance(double x1, double x2, double y1, double y2)
 {
@@ -1087,7 +1079,6 @@ double far _loadds world_distance(double x1, double x2, double y1, double y2)
 #pragma option -r-
 /*
  * Apply level gains, burdens, poison, rings and age to the character.
- * Original address: 04:14A0.
  */
 void far _loadds update_character(void)
 {
@@ -1185,7 +1176,6 @@ void far _loadds update_character(void)
 #pragma option -r-
 /*
  * Award the race's attribute gains and handle rank milestones.
- * Original address: 04:1BFA.
  */
 void far _loadds advance_level(void)
 {
@@ -1268,7 +1258,6 @@ void far _loadds advance_level(void)
 #pragma option -r-
 /*
  * Convert accumulated experience into a whole character level.
- * Original address: 04:1F67.
  */
 double far _loadds experience_level(double value)
 {
@@ -1333,7 +1322,6 @@ char *near death_messages[] = {
 #pragma option -r-
 /*
  * Apply death protections or record the character's final death.
- * Original address: 04:1FD7.
  */
 void far _loadds character_death(char *reason)
 {
@@ -1445,7 +1433,6 @@ void far _loadds character_death(char *reason)
 #pragma option -r
 /*
  * Flush the prepared message to other characters at these coordinates.
- * Original address: 04:2454.
  */
 void far _loadds broadcast_here(void)
 {
@@ -1515,7 +1502,6 @@ void far _loadds broadcast_here(void)
 #pragma option -r
 /*
  * Flush the prepared message to every other character playing.
- * Original address: 04:254F.
  */
 void far _loadds broadcast_world(void)
 {
@@ -1584,7 +1570,6 @@ void far _loadds broadcast_world(void)
 #pragma option -r
 /*
  * Choose the race or rank title, marking a character that owns a crown.
- * Original address: 04:25D5.
  */
 char * far _loadds character_title(p03a_EW_PLAYER *player, int alternate)
 {
@@ -1685,7 +1670,6 @@ char *region_names[4][4] = {
 #pragma option -r
 /*
  * Choose the region name and catalog description for this position.
- * Original address: 04:2684.
  */
 void far _loadds describe_location(p03a_EW_PLAYER *player, int detailed)
 {
@@ -1750,7 +1734,6 @@ void far _loadds describe_location(p03a_EW_PLAYER *player, int detailed)
 #pragma option -a.
 /*
  * Roll for a wandering event and apply its reward or penalty.
- * Original address: 04:29D7.
  */
 void far _loadds random_world_event(void)
 {
@@ -1848,7 +1831,6 @@ void far _loadds random_world_event(void)
 #pragma option -a.
 /*
  * Credit gold and gems, then collect the king's share as tax.
- * Original address: 04:2F31.
  */
 void far _loadds award_treasure(double gold, double gems)
 {
@@ -1883,7 +1865,6 @@ void far _loadds award_treasure(double gold, double gems)
 #pragma option -a- -Od -O1 -Z- -k- -r -O-p -O-g
 /*
  * Save the previous play state, or restore it after an encounter.
- * Original address: 04:3175.
  */
 void far _loadds change_play_state(int state)
 {
@@ -1901,7 +1882,6 @@ void far _loadds change_play_state(int state)
 #pragma option -a.
 /*
  * Restore energy and mana, with a chance of disturbing a monster.
- * Original address: 04:31D6.
  */
 void far _loadds recover_character(int mode)
 {
@@ -1928,7 +1908,6 @@ void far _loadds recover_character(int mode)
 #pragma option -a.
 /*
  * Show active characters subject to blindness and cloaking rules.
- * Original address: 04:335D.
  */
 void far _loadds list_players(void)
 {
@@ -1962,7 +1941,6 @@ void far _loadds list_players(void)
 #pragma option -a- -Od -O1 -Z- -k- -r -O-p -O-g
 /*
  * Save the current character and refresh its high-score entry.
- * Original address: 04:3582.
  */
 void far _loadds save_character(void)
 {
@@ -1979,7 +1957,6 @@ void far _loadds save_character(void)
 #pragma option -a.
 /*
  * Insert a high-score record or improve the character's existing entry.
- * Original address: 04:35C9.
  */
 void far _loadds update_high_score(void)
 {
@@ -2024,7 +2001,6 @@ void far _loadds update_high_score(void)
 #pragma option -a.
 /*
  * Print up to ten high-score records in database order.
- * Original address: 04:376E.
  */
 void far _loadds show_high_scores(void)
 {
@@ -2055,7 +2031,6 @@ void far _loadds show_high_scores(void)
 #pragma option -a- -Od -O1 -Z- -k- -r -O-p -O-g
 /*
  * Select the trading state and display its catalog greeting.
- * Original address: 04:3861.
  */
 void far _loadds enter_trading_post(void)
 {
@@ -2073,7 +2048,6 @@ void far _loadds enter_trading_post(void)
 #pragma option -a.
 /*
  * Transfer an unattended throne and announce the new king.
- * Original address: 04:3878.
  */
 void far _loadds claim_throne(void)
 {
@@ -2121,7 +2095,6 @@ void far _loadds claim_throne(void)
 #pragma option -a- -Od -O1 -Z- -k- -r -O-p -O-g
 /*
  * Print the selected command's help or offer the topic list.
- * Original address: 04:3A36.
  */
 void far _loadds show_command_help(void)
 {
@@ -2147,7 +2120,6 @@ void far _loadds show_command_help(void)
 #pragma option -a.
 /*
  * Print a game message through catalog entry 76.
- * Original address: 04:3A69.
  */
 void far _loadds print_game_message(long value)
 {
@@ -2170,7 +2142,6 @@ void far _loadds print_game_message(long value)
 #pragma option -a.
 /*
  * Describe the current region and the nearby characters.
- * Original address: 04:3A85.
  */
 void far _loadds show_surroundings(void)
 {

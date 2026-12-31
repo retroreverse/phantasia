@@ -74,7 +74,6 @@ extern int far nterms;
 #pragma option -a.
 /*
  * Schedule the idle reset and character event timers.
- * Original address: 06:12E7.
  */
 void far _loadds start_game_timers(void)
 {
@@ -88,7 +87,6 @@ void far _loadds start_game_timers(void)
 #pragma option -a.
 /*
  * Clear idle counters for active characters and reschedule the timer.
- * Original address: 06:130F.
  */
 void far _loadds reset_idle_counters(void)
 {
@@ -107,7 +105,6 @@ void far _loadds reset_idle_counters(void)
 #pragma option -a.
 /*
  * Age active characters and deliver their pending royal or Valar events.
- * Original address: 06:1387.
  */
 void far _loadds process_player_events(void)
 {

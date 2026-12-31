@@ -831,7 +831,6 @@ extern int far usrnum;
 #pragma option -r-
 /*
  * Find a command in the alphabetically sorted command table.
- * Original address: 03:0000.
  */
 p01a_PhantasiaCommand * far _loadds find_command(char *name,
                                          p01a_PhantasiaCommand *table, int count)
@@ -883,7 +882,6 @@ p01a_PhantasiaCommand command_table[] = {
 #pragma option -Op
 /*
  * Look up a command, check its flags and call its handler.
- * Original address: 03:00DC.
  */
 void far _loadds dispatch_command(void)
 {
@@ -943,7 +941,6 @@ void far _loadds dispatch_command(void)
 #pragma option -r-
 /*
  * Leave play when the character's current state permits it.
- * Original address: 03:021B.
  */
 void far _loadds leave_world(void)
 {
@@ -975,7 +972,6 @@ void far _loadds leave_world(void)
 #pragma option -r-
 /*
  * Display the character's detailed statistics.
- * Original address: 03:02C1.
  */
 void far _loadds command_stats(void)
 {
@@ -988,7 +984,6 @@ void far _loadds command_stats(void)
 #pragma option -r-
 /*
  * Move north by the character's allowed travel distance.
- * Original address: 03:02CE.
  */
 void far _loadds command_north(void)
 {
@@ -1005,7 +1000,6 @@ void far _loadds command_north(void)
 #pragma option -r-
 /*
  * Move south by the character's allowed travel distance.
- * Original address: 03:0347.
  */
 void far _loadds command_south(void)
 {
@@ -1022,7 +1016,6 @@ void far _loadds command_south(void)
 #pragma option -r-
 /*
  * Move east by the character's allowed travel distance.
- * Original address: 03:03C3.
  */
 void far _loadds command_east(void)
 {
@@ -1039,7 +1032,6 @@ void far _loadds command_east(void)
 #pragma option -r-
 /*
  * Move west by the character's allowed travel distance.
- * Original address: 03:043C.
  */
 void far _loadds command_west(void)
 {
@@ -1063,7 +1055,6 @@ void far _loadds command_west(void)
 #pragma option -a- -Od -O1 -Z- -k- -r -O-p -O-g
 /*
  * Announce a departure and arrival if the character can travel.
- * Original address: 03:04B8.
  */
 void far _loadds travel_to(double x, double y, char *first, char *second)
 {
@@ -1079,7 +1070,6 @@ void far _loadds travel_to(double x, double y, char *first, char *second)
 #pragma option -a- -Od -O1 -Z- -k- -r -O-p -O-g
 /*
  * Tell the other characters here that this character is leaving.
- * Original address: 03:0559.
  */
 void far _loadds announce_departure(char *player, char *text)
 {
@@ -1091,7 +1081,6 @@ void far _loadds announce_departure(char *player, char *text)
 #pragma option -a- -Od -O1 -Z- -k- -r -O-p -O-g
 /*
  * Move the character, announce its arrival and check the new surroundings.
- * Original address: 03:0586.
  */
 void far _loadds arrive_at(char *player, double x, double y, char *text)
 {
@@ -1108,7 +1097,6 @@ void far _loadds arrive_at(char *player, double x, double y, char *text)
 #pragma option -a- -Od -O1 -Z- -k- -r -O-p -O-g
 /*
  * Describe the current place and any monster attacking the character.
- * Original address: 03:0610.
  */
 void far _loadds command_look(void)
 {
@@ -1126,7 +1114,6 @@ void far _loadds command_look(void)
 #pragma option -Og
 /*
  * List characters here and in the four neighboring directions.
- * Original address: 03:06D0.
  */
 void far _loadds show_nearby_players(void)
 {
@@ -1186,7 +1173,6 @@ void far _loadds show_nearby_players(void)
 #pragma option -O-g
 /*
  * Translate the combat command into a player attack choice.
- * Original address: 03:0A10.
  */
 void far _loadds command_fight(void)
 {
@@ -1218,7 +1204,6 @@ void far _loadds command_fight(void)
 #pragma option -O-g
 /*
  * Announce a rest and recover energy and mana.
- * Original address: 03:0B61.
  */
 void far _loadds command_rest(void)
 {
@@ -1236,7 +1221,6 @@ void far _loadds command_rest(void)
 #pragma option -O-g
 /*
  * List the characters currently playing.
- * Original address: 03:0BAF.
  */
 void far _loadds command_who(void)
 {
@@ -1250,7 +1234,6 @@ void far _loadds command_who(void)
 #pragma option -Og
 /*
  * List help topics or select the requested catalog entry.
- * Original address: 03:0BBF.
  */
 void far _loadds command_help(void)
 {
@@ -1293,7 +1276,6 @@ void far _loadds command_help(void)
 #pragma option -O-g
 /*
  * End the character's life by its own choice.
- * Original address: 03:0D32.
  */
 void far _loadds command_suicide(void)
 {
@@ -1310,7 +1292,6 @@ void far _loadds command_suicide(void)
 #pragma option -O-g
 /*
  * Start a monster encounter when hunting is allowed.
- * Original address: 03:0D5B.
  */
 void far _loadds command_hunt(void)
 {
@@ -1337,7 +1318,6 @@ void far _loadds command_hunt(void)
 #pragma option -O-g
 /*
  * Translate a spell name into its combat spell choice.
- * Original address: 03:0DF6.
  */
 void far _loadds command_cast(void)
 {
@@ -1366,7 +1346,6 @@ void far _loadds command_cast(void)
 #pragma option -O-g
 /*
  * Spend mana to cloak, or remove the character's cloak.
- * Original address: 03:0F77.
  */
 void far _loadds command_cloak(void)
 {
@@ -1397,7 +1376,6 @@ void far _loadds command_cloak(void)
 #pragma option -O-g
 /*
  * Send the user's words to the other characters at this location.
- * Original address: 03:108B.
  */
 void far _loadds command_say(void)
 {
@@ -1422,7 +1400,6 @@ void far _loadds command_say(void)
 #pragma option -O-g
 /*
  * Broadcast the user's announcement to everyone playing.
- * Original address: 03:1113.
  */
 void far _loadds command_announce(void)
 {
@@ -1447,7 +1424,6 @@ void far _loadds command_announce(void)
 #pragma option -O-g
 /*
  * Recreate the death notice, message of the day and treasury files.
- * Original address: 03:1196.
  */
 void far _loadds reset_world_notices(void)
 {
@@ -1475,7 +1451,6 @@ void far _loadds reset_world_notices(void)
 #pragma option -O-g
 /*
  * Check the requested coordinates against the character's travel allowance.
- * Original address: 03:125A.
  */
 void far _loadds command_move(void)
 {
@@ -1505,7 +1480,6 @@ void far _loadds command_move(void)
 #pragma option -O-g
 /*
  * Quote the trading post's stock and handle a purchase.
- * Original address: 03:13CD.
  */
 void far _loadds command_buy(void)
 {
@@ -1662,7 +1636,6 @@ void far _loadds command_buy(void)
 #pragma option -O-g
 /*
  * Leave the trading post and return to the surrounding world.
- * Original address: 03:1E34.
  */
 void far _loadds command_leave_shop(void)
 {
@@ -1684,7 +1657,6 @@ void far _loadds command_leave_shop(void)
 #pragma option -O-g
 /*
  * Replace the message of the day with the user's text.
- * Original address: 03:1EB0.
  */
 void far _loadds command_motd(void)
 {
@@ -1710,7 +1682,6 @@ void far _loadds command_motd(void)
 #pragma option -O-g
 /*
  * Handle the sysop's healing, reset and crown commands.
- * Original address: 03:1F35.
  */
 void far _loadds command_sysop(void)
 {
@@ -1737,7 +1708,6 @@ void far _loadds command_sysop(void)
 #pragma option -O-g
 /*
  * Print the high-score heading and the leading characters.
- * Original address: 03:2033.
  */
 void far _loadds command_scores(void)
 {
@@ -1755,7 +1725,6 @@ void far _loadds command_scores(void)
 #pragma option -O-g
 /*
  * Let the king withdraw the accumulated gold taxes.
- * Original address: 03:205D.
  */
 void far _loadds command_collect(void)
 {
@@ -1799,7 +1768,6 @@ void far _loadds command_collect(void)
 #pragma option -r
 /*
  * Schedule the king's gift of gold to another active character.
- * Original address: 03:217F.
  */
 void far _loadds command_bestow(void)
 {
@@ -1842,7 +1810,6 @@ void far _loadds command_bestow(void)
 #pragma option -r-
 /*
  * Schedule a Valar healing for the named active character.
- * Original address: 03:22F1.
  */
 void far _loadds command_heal(void)
 {
@@ -1875,7 +1842,6 @@ void far _loadds command_heal(void)
 #pragma option -r
 /*
  * Find a playing character by its displayed name.
- * Original address: 03:2390.
  */
 int far _loadds find_active_player(char *name)
 {
@@ -1909,7 +1875,6 @@ int far _loadds find_active_player(char *name)
 #pragma option -r-
 /*
  * Display the current state of the realm.
- * Original address: 03:2407.
  */
 void far _loadds command_status(void)
 {
@@ -1936,7 +1901,6 @@ void far _loadds command_status(void)
 #pragma option -r-
 /*
  * Use the palantir to estimate the distance to the Grail.
- * Original address: 03:2414.
  */
 void far _loadds command_seek(void)
 {
@@ -1979,7 +1943,6 @@ void far _loadds command_seek(void)
 #pragma option -r-
 /*
  * Schedule the king's transport order for another character.
- * Original address: 03:2599.
  */
 void far _loadds command_transport(void)
 {
@@ -2020,7 +1983,6 @@ void far _loadds command_transport(void)
 #pragma option -r-
 /*
  * Schedule the king's curse for another character.
- * Original address: 03:2637.
  */
 void far _loadds command_curse(void)
 {
@@ -2063,7 +2025,6 @@ void far _loadds command_curse(void)
 #pragma option -r-
 /*
  * Schedule a blessing for the named active character.
- * Original address: 03:26D5.
  */
 void far _loadds command_bless(void)
 {

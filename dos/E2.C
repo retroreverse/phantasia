@@ -437,7 +437,6 @@ extern p01a_PhantasiaUser * far usrptr;
 #pragma option -r
 /*
  * Open the Phantasia files, allocate the game tables and register our callbacks.
- * Original address: 02:0000.
  */
 void far _loadds phantasia_init(void)
 {
@@ -463,7 +462,6 @@ void far _loadds phantasia_init(void)
 #pragma option -r
 /*
  * Show the Phantasia logon announcement.
- * Original address: 02:013D.
  */
 int far _loadds phantasia_logon(void)
 {
@@ -484,7 +482,6 @@ int far _loadds phantasia_logon(void)
 /*
  * Handle entry, character creation and commands for this user.
  * The demo access expression keeps the original logical-not precedence (sic).
- * Original address: 02:016F.
  */
 int far _loadds phantasia_input(void)
 {
@@ -676,7 +673,6 @@ int far _loadds phantasia_input(void)
 #pragma option -r
 /*
  * Save an active character when its user disconnects.
- * Original address: 02:0966.
  */
 void far _loadds phantasia_hangup(void)
 {
@@ -697,7 +693,6 @@ void far _loadds phantasia_hangup(void)
 #pragma option -r
 /*
  * Leave the midnight callback empty.
- * Original address: 02:0A56.
  */
 void far _loadds phantasia_midnight(void)
 {
@@ -708,7 +703,6 @@ void far _loadds phantasia_midnight(void)
 #pragma option -r
 /*
  * Remove the character belonging to a deleted account.
- * Original address: 02:0A5E.
  */
 void far _loadds delete_character(void *key)
 {
@@ -722,7 +716,6 @@ void far _loadds delete_character(void *key)
 #pragma option -r
 /*
  * Close the game files and message catalog at shutdown.
- * Original address: 02:0AA0.
  */
 void far _loadds phantasia_shutdown(void)
 {
@@ -743,7 +736,6 @@ void far _loadds phantasia_shutdown(void)
 #pragma option -r
 /*
  * Select a module substate and print its catalog message.
- * Original address: 02:0B14.
  */
 void far _loadds show_menu(int state)
 {
@@ -760,7 +752,6 @@ void far _loadds show_menu(int state)
 #pragma option -r
 /*
  * Offer the race choices allowed by the user's access key.
- * Original address: 02:0B38.
  */
 void far _loadds show_race_menu(void)
 {
@@ -781,7 +772,6 @@ void far _loadds show_race_menu(void)
 #pragma option -r-
 /*
  * Roll a race's starting statistics and offer the result for acceptance.
- * Original address: 02:0B58.
  */
 void far _loadds roll_character(void)
 {
@@ -812,7 +802,6 @@ void far _loadds roll_character(void)
 #pragma option -r
 /*
  * Reject a menu choice outside the inclusive bounds.
- * Original address: 02:0E11.
  */
 int far _loadds check_menu_range(int minimum, int maximum, int value)
 {
@@ -829,7 +818,6 @@ int far _loadds check_menu_range(int minimum, int maximum, int value)
 #pragma option -r
 /*
  * Accept a single affirmative answer.
- * Original address: 02:0E39.
  */
 int far _loadds answer_is_yes(void)
 {
@@ -841,7 +829,6 @@ int far _loadds answer_is_yes(void)
 #pragma option -r
 /*
  * Load the monster templates, seed the game rolls and open the void file.
- * Original address: 02:0E74.
  */
 void far _loadds load_world_files(void)
 {
@@ -871,7 +858,6 @@ void far _loadds load_world_files(void)
 #pragma option -r
 /*
  * Announce the character, restore its play state and draw the game screen.
- * Original address: 02:0F82.
  */
 void far _loadds enter_world(void)
 {
@@ -900,7 +886,6 @@ void far _loadds enter_world(void)
 #pragma option -r
 /*
  * Attach this user to Phantasia and display the entry menu.
- * Original address: 02:1043.
  */
 void far _loadds enter_phantasia(void)
 {
@@ -918,7 +903,6 @@ void far _loadds enter_phantasia(void)
 #pragma option -r
 /*
  * Report the ruler, Valar, council, leading characters and latest death.
- * Original address: 02:1061.
  */
 void far _loadds show_game_status(void)
 {
@@ -1022,7 +1006,6 @@ void far _loadds show_game_status(void)
 #pragma option -r
 /*
  * Display the Phantasia entry menu using our message catalog.
- * Original address: 02:14AF.
  */
 void far _loadds show_entry_menu(void)
 {
